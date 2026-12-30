@@ -579,7 +579,13 @@
 #p1c .yr .use{grid-column:1/-1}
 #p1c .yr .use input{width:100%;min-height:42px}
 /* ===== One-question questionnaire ===== */
-#p1c .wrap.quizmode .navlinks,#p1c .wrap.quizmode .who,#p1c .wrap.quizmode #signOut{display:none!important}
+#p1c .wrap.quizmode .navlinks,#p1c .wrap.quizmode .who{display:none!important}
+#p1c .wrap.quizmode #quizExit{display:inline-flex!important}
+#p1c #quizExit{font-weight:600}
+#p1c .wrap.quizmode .top{flex-wrap:nowrap;gap:14px}
+#p1c .wrap.quizmode .top .brand{white-space:nowrap}
+#p1c .wrap.quizmode #quizExit,#p1c .wrap.quizmode #signOut{font-size:14.5px;white-space:nowrap;padding:6px 0;min-height:0}
+#p1c .wrap.quizmode #signOut{color:var(--muted)}
 #p1c #vQuiz{max-width:680px;padding-top:4px}
 #p1c #vQuiz.wide{max-width:1180px}
 #p1c #vQuiz>.card{border:0;box-shadow:none;background:transparent;padding:0}
@@ -777,6 +783,7 @@
     <div class="spacer"></div>
     <nav class="navlinks" aria-label="Portal"><button class="link" id="navHow" type="button">How it works</button><button class="link" id="navGuide" type="button" hidden>Portal guide</button><button class="link" id="navHome" type="button" hidden>My portal</button></nav>
     <span class="who" id="who" hidden></span>
+    <button class="link" id="quizExit" type="button" hidden>Save &amp; exit</button>
     <button class="link" id="signOut" type="button" hidden>Sign out</button>
   </header>
 
@@ -1880,6 +1887,7 @@ $("code").addEventListener("input",function(){this.value=this.value.replace(/\D/
 $("bCode").onclick=verify;
 $("resend").onclick=async()=>{try{await run("requestCode",email);$("resend").textContent="New code sent"}catch(e){err("eCode",e.message)}};
 $("backEmail").onclick=()=>{$("sCode").hidden=true;$("sEmail").hidden=false;$("email").focus()};
+$("quizExit").onclick=async()=>{const b=$("quizExit");b.disabled=true;clearTimeout(saveT);try{localStorage.setItem(DRAFT(),JSON.stringify(S))}catch(e){}try{await run("saveProgress",K(),S)}catch(e){}if(C)C.state=JSON.parse(JSON.stringify(S));b.disabled=false;home();scrollUp();toast("Saved. Pick up anytime.")};
 $("signOut").onclick=()=>{store(null);KEYV=null;C=null;$("sCode").hidden=true;$("sEmail").hidden=false;show("vSign")};
 
 /* ======================= BOOT ======================= */
