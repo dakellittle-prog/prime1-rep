@@ -678,6 +678,55 @@
 #p1c #vQuiz .chip[aria-pressed="true"] .ord{background:#fff;color:var(--teal)}
 @media (max-width:560px){#p1c #vQuiz .tgrid.ind{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#p1c #vQuiz .opt.itile{min-height:92px;padding:10px 6px}#p1c #vQuiz .opt.itile b{font-size:13.5px}#p1c #vQuiz .opt.itile svg{width:28px;height:28px}#p1c #vQuiz .opt.itile[aria-pressed="true"]::after{width:18px;height:18px;top:6px;right:6px}}
 #p1c #vQuiz .qblock>b .optl{font-family:var(--f-body);font-weight:500;font-size:14px;color:var(--muted)}
+/* ===== Clean option cards (one grid everywhere) ===== */
+#p1c #vQuiz .chips.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){#p1c #vQuiz .chips.big{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#p1c #vQuiz .chips.big .chip{position:relative;display:flex;align-items:center;text-align:left;min-height:60px;padding:12px 40px 12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:15px;font-weight:600;line-height:1.25;color:var(--ink);transition:border-color .12s,background .12s,transform .1s}
+#p1c #vQuiz .chips.big .chip::after{content:"";position:absolute;right:13px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);background:#fff}
+#p1c #vQuiz .chips.big .chip:hover{border-color:var(--teal)}#p1c #vQuiz .chips.big .chip:active{transform:scale(.98)}
+#p1c #vQuiz .chips.big .chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+#p1c #vQuiz .chips.big .chip[aria-pressed="true"]::after{border-color:var(--teal);background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+#p1c #vQuiz .chips.big .chip.dash{border-style:dashed;color:var(--teal)}#p1c #vQuiz .chips.big .chip.dash::after{display:none}
+#p1c #vQuiz .chips.big .chip .ord{position:absolute;right:12px;top:50%;margin-top:-11px;z-index:1;width:22px;height:22px;margin-right:0;background:var(--teal);color:#fff}
+#p1c #vQuiz .chips.big .chip[aria-pressed="true"] .ord{background:var(--teal);color:#fff}
+#p1c #vQuiz .chips.big .chip:has(.ord)::after{opacity:0}
+#p1c #vQuiz .nsure[aria-pressed="true"],#p1c #vQuiz .nsure.on{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+#p1c #vQuiz .ydec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px}
+#p1c #vQuiz .ydec button{padding:0 6px;border-radius:12px}
+#p1c #vQuiz .emo{font-size:46px;line-height:1;margin:-4px 0 -8px}
+#p1c #vQuiz .sec2.one{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+#p1c #vQuiz .sec2.one .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){#p1c #vQuiz .sec2.one .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#p1c #vQuiz .sec2.one .tile{min-height:64px;border:2px solid var(--line);border-radius:14px;padding:12px 12px;font-size:14.5px;font-weight:600;gap:10px}
+#p1c #vQuiz .sec2.one .tile .lg,#p1c #vQuiz .sec2.one .tile .mono{width:28px;height:28px;flex:0 0 28px;border-radius:7px}
+#p1c #vQuiz .sec2.one .tile .tn{flex:1;line-height:1.25}
+#p1c #vQuiz .sec2.one .tile .tk{width:20px;height:20px;flex:0 0 20px;border:2px solid var(--line2)}
+#p1c #vQuiz .sec2.one .tile[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+#p1c #vQuiz .sec2.one .tile[aria-pressed="true"] .tk{background:var(--teal);border-color:var(--teal);color:#fff}
+#p1c #vQuiz .sec2.one .tile.rec{border-color:#cfe6a0}
+#p1c #vQuiz .sec2.one .tile{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:96px;padding:14px 14px 12px}
+#p1c #vQuiz .sec2.one .tile .lg,#p1c #vQuiz .sec2.one .tile .mono{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
+#p1c #vQuiz .sec2.one .tile .tn{font-size:14.5px;padding-right:4px}
+#p1c #vQuiz .sec2.one .tile .tk{position:absolute;top:12px;right:12px}
+#p1c #vQuiz .sec2.one .tile.rec{border-color:var(--line)}
+#p1c #vQuiz .sec2.one .tile.rec[aria-pressed="true"]{border-color:var(--teal)}
+#p1c #vQuiz .secfoot{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:4px}
+#p1c #vQuiz .oc.wide{width:100%}
+#p1c #vQuiz button.none.oc{min-height:58px;border:2px dashed var(--line2);border-radius:14px;background:#fff;font:inherit;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#p1c #vQuiz button.none.oc.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+#p1c #vQuiz button.none.oc .ck{width:16px;height:16px;stroke:var(--teal);stroke-width:3;fill:none}
+#p1c #vQuiz .addrow{display:flex;gap:8px;width:100%}#p1c #vQuiz .addrow .inp{flex:1}
+#p1c #vQuiz .ocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){#p1c #vQuiz .ocgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#p1c #vQuiz .ocgrid .oc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;min-height:112px;padding:14px 14px;border:2px solid var(--line);border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .12s,background .12s}
+#p1c #vQuiz .ocgrid .oc .e{font-size:28px;line-height:1}
+#p1c #vQuiz .ocgrid .oc b{display:block;font-family:var(--f-display);font-size:15px;line-height:1.2}
+#p1c #vQuiz .ocgrid .oc small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:3px}
+#p1c #vQuiz .ocgrid .oc::after{content:"";position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);background:#fff}
+#p1c #vQuiz .ocgrid .oc:hover{border-color:var(--teal)}
+#p1c #vQuiz .ocgrid .oc[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+#p1c #vQuiz .ocgrid .oc[aria-pressed="true"]::after{border-color:var(--teal);background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:560px){#p1c #vQuiz .ocgrid .oc small{display:none}#p1c #vQuiz .ocgrid .oc{min-height:92px}}
 /* ===== Messages ===== */
 #p1c .thread{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px 2px}
 #p1c .bub{max-width:88%;border-radius:16px;padding:10px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
@@ -1143,7 +1192,7 @@ function decOf(y){y=+y;if(!y)return "";return y<1970?"Earlier":String(Math.floor
 function yearPick(k,from){const cur=getY(k),d=yDec[k]||decOf(cur),min=Math.max(1900,+from||1900);
   const decs=[];for(let D=Math.floor(THIS_YEAR/10)*10;D>=1970;D-=10)if(D+9>=min)decs.push(D+"s");if(min<1970)decs.push("Earlier");
   let yrs=[];if(d){const lo=d==="Earlier"?Math.max(min,1940):Math.max(min,parseInt(d,10)),hi=d==="Earlier"?1969:Math.min(THIS_YEAR,parseInt(d,10)+9);for(let y=hi;y>=lo;y--)yrs.push(y)}
-  return `<div class="ypick"><div class="ydec">${decs.map(x=>`<button type="button" data-ydec="${esc(k)}" data-d="${x}" aria-pressed="${d===x}">${x==="Earlier"?"Before 1970":x}</button>`).join("")}</div>`+
+  return `<div class="ypick"><div class="ydec">${decs.map(x=>`<button type="button" data-ydec="${esc(k)}" data-d="${x}" aria-pressed="${d===x}">${x==="Earlier"?"Earlier":x}</button>`).join("")}</div>`+
    (d?`<div class="yyrs">${yrs.map(y=>`<button type="button" data-yv="${esc(k)}" data-y="${y}" aria-pressed="${String(cur)===String(y)}">${y}</button>`).join("")}</div>`:`<p class="hint ytip">Tap a decade, then the year.</p>`)+`</div>`}
 function deskPick(k){const ex=deskExact[k]||(S[k]!==""&&S[k]!=null&&!S[k+"R"]);
   return `<div class="tgrid two">${DESK_R.map(([l,n])=>`<button type="button" class="tbtn" data-desk="${k}" data-n="${n}" data-l="${l}" aria-pressed="${S[k+"R"]===l}"><b>${l}</b><small>people</small></button>`).join("")}</div>`+
@@ -1155,6 +1204,19 @@ function multiPick(k){const pk=S[k+"Picks"]||[];const ord=k==="howDay";
 function composeHow(k){const pk=S[k+"Picks"]||[],note=String(S[k+"Note"]||"").trim();S[k]=[pk.join(k==="howDay"?" → ":", "),note].filter(Boolean).join(k==="howDay"?". ":"; ")}
 function cheer(t){return t?`<div class="cheer">${CK}<span>${t}</span></div>`:""}
 function yearsOf(){const y=+S.startYear;return y&&y<=THIS_YEAR?(closed()&&+S.closedYear?+S.closedYear:THIS_YEAR)-y:0}
+
+const CAT_EMO={"Email":"📧","File storage":"🗂️","Team chat":"💬","Phones":"📞","Video meetings":"🎥","Customer tracking (CRM)":"🤝","Accounting":"💵","HR and payroll":"👥","Job or project software":"🛠️","Industry software":"🏭","Cloud, databases & code":"☁️","Calendars & scheduling":"📅","Support & customer service":"🎧","E-commerce & payments":"🛒","Marketing, website & social":"📣","E-signature, forms & surveys":"✍️","Docs, AI & design":"🎨","Back office & other":"🗄️"};
+let secMore={};
+const optCats=()=>CATALOG.filter(c=>!c.req);
+const extraOn=()=>{const set=new Set(S.extraCats||[]);optCats().forEach(c=>{if((S.where[c.key]||[]).some(n=>n!==NONE))set.add(c.key)});return optCats().filter(c=>set.has(c.key))};
+function secStep(c,i,n){const sel=S.where[c.key]||[],items=secItems(c),mine=c.key==="Industry software"?(IND_SYS[S.industry]||[]):[];
+  const lim=secMore[c.key]?items.length:8,show=items.filter((x,j)=>j<lim||sel.includes(x)),hid=items.length-show.length;
+  const q=c.key==="Industry software"&&S.industry&&S.industry!=="Other"?"Do you use any software built for "+S.industry.toLowerCase()+"?":c.q;
+  return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="emo" aria-hidden="true">${CAT_EMO[c.key]||"🧩"}</div><h2>${esc(q)}</h2><p class="lede">${c.req?"Tap all you use now or used in the past.":"Optional. Tap any you use."}</p>
+   <section class="sec2 one" data-sec="${esc(c.key)}"><span class="sst" hidden></span><div class="tiles">${show.map(x=>tile(x,c.key,sel.includes(x),mine.includes(x))).join("")}</div>
+   ${hid>0?`<button type="button" class="lnk2" data-smore="${esc(c.key)}">Show ${hid} more</button>`:""}
+   <div class="secfoot">${c.req?`<button type="button" class="none oc wide${sel.includes(NONE)?" on":""}" data-none="${esc(c.key)}">${sel.includes(NONE)?CK+" We don't use one":"We don't use one"}</button>`:""}
+   <button type="button" class="lnk2" data-addk="${esc(c.key)}">+ Add one that's not listed</button><span class="addrow" hidden><input class="inp" placeholder="System name"><button type="button" class="btn" data-addgo="${esc(c.key)}">Add</button></span></div></section>`}
 const STEPS=[
  {id:"intro",render:()=>`<div class="eyebrow">Let's get started</div><h2>Answer a few quick questions and we'll prepare your offer.</h2>
    <ul class="next">
@@ -1203,8 +1265,11 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
  {id:"deskPeak",render:()=>`<div class="eyebrow">Your desk team</div><h2>${closed()?"At its busiest, how many people worked at a desk?":"What's the most desk staff you've ever had?"}</h2>${deskPick("deskPeak")}`,
    ok:()=>S.deskPeak===""||S.deskPeak==null?"Tap a range (a best guess is fine).":!closed()&&+S.deskPeak<+S.deskNow?"Your most ever should be at least as many as today.":""},
  {id:"peakYear",skip:()=>!S.deskPeak||(!closed()&&!!S.deskPeakR&&S.deskPeakR===S.deskNowR),render:()=>`<div class="eyebrow">Your desk team</div><h2>Around what year was your team biggest?</h2>${yearPick("peakYear",S.startYear)}`,ok:()=>S.peakYear?yearErr(S.peakYear,"the year"):"",autoYear:true,skippable:true},
- {id:"tools",wide:true,render:renderTools,
-   ok:()=>{const open=CATALOG.filter(c=>c.req&&!(S.where[c.key]||[]).length).map(c=>c.label);return open.length?`Pick a system or tap "We don't use one" for: ${open.join(", ")}.`:""}},
+ {id:"tools",expand:()=>{const req=CATALOG.filter(c=>c.req),ex=extraOn(),n=req.length+ex.length;
+   const mk=(c,i)=>({id:"sec:"+c.key,render:()=>secStep(c,i,n),ok:()=>c.req&&!(S.where[c.key]||[]).length?"Tap what you use, or \"We don't use one\".":"",skippable:!c.req});
+   return [...req.map(mk),{id:"toolsMore",render:()=>`<div class="eyebrow">Your systems</div><div class="emo" aria-hidden="true">✨</div><h2>Does your team use any of these too?</h2><p class="lede">Tap any that apply. We'll ask about each one next.</p>
+     <div class="ocgrid">${optCats().map(c=>`<button type="button" class="oc" data-xcat="${esc(c.key)}" aria-pressed="${extraOn().includes(c)}"><span class="e">${CAT_EMO[c.key]||"🧩"}</span><span class="t"><b>${esc(c.label)}</b><small>${esc(c.q)}</small></span></button>`).join("")}</div>`,ok:()=>"",skippable:true},...ex.map((c,j)=>mk(c,req.length+j))]},
+   ok:()=>{const open=CATALOG.filter(c=>c.req&&!(S.where[c.key]||[]).length).map(c=>c.label);return open.length?"Finish: "+open.join(", "):""}},
  {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.map((p,i)=>({id:"sys:"+p.n,render:()=>sysStep(p,i,L.length),
    ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}}))},
    ok:()=>{const m=dated().filter(p=>{const d=S.sys[p.n]||{};return !d.since||!d.access});return m.length?"Add details for "+m[0].n+".":""}},
@@ -1242,7 +1307,7 @@ function renderQ(){const list=visible();qi=Math.max(0,Math.min(qi,list.length-1)
   $("qBack").style.visibility=qi?"visible":"hidden";
   $("qNext").innerHTML=(st.next||"Continue")+' <span class="arr">→</span>';
   const pct=Math.round(qi/(list.length-1)*100);$("qBar").style.width=pct+"%";
-  const left=Math.max(1,Math.ceil((list.length-1-qi)*0.3));$("qStep").textContent=st.id==="review"?"Last step":st.id==="intro"?"About 6 minutes":`About ${left} min left`;
+  const left=Math.max(1,Math.ceil((list.length-1-qi)*0.18));$("qStep").textContent=st.id==="review"?"Last step":st.id==="intro"?"About 6 minutes":`About ${left} min left`;
   $("qSkip").hidden=!st.skippable;
   const f=$("qBody").querySelector("input:not([type=checkbox]),textarea");if(f&&matchMedia("(min-width:700px)").matches)setTimeout(()=>f.focus({preventScroll:true}),60);
   tellHeight()}
@@ -1267,7 +1332,7 @@ $("qBody").addEventListener("click",e=>{
   const aq=e.target.closest("[data-addq]");if(aq){addCustom("Back office & other",aq.dataset.addq);return}
   const yr=e.target.closest(".yr");
   if(yr&&e.target.closest("[data-acc]")){const n=yr.dataset.n;S.sys[n]=S.sys[n]||{};S.sys[n].access=e.target.closest("[data-acc]").dataset.acc;changed();renderQ();return}
-  const ed=e.target.closest("[data-edit]");if(ed){const L=visible();let j=L.findIndex(s=>s.id===ed.dataset.edit);if(j<0)j=L.findIndex(s=>s.id==="tools");qi=Math.max(0,j);renderQ();scrollUp()}
+  const ed=e.target.closest("[data-edit]");if(ed){const L=visible();let j=L.findIndex(s=>s.id===ed.dataset.edit);if(j<0)j=L.findIndex(s=>String(s.id).startsWith("sec:"));qi=Math.max(0,j);renderQ();scrollUp()}
 });
 
 $("qBody").addEventListener("click",e=>{const T=e.target,st=()=>visible()[qi],stop=()=>{e.stopPropagation();e.preventDefault()},keep=()=>{const y=window.scrollY;renderQ();window.scrollTo(0,y)};
@@ -1291,6 +1356,12 @@ $("qBody").addEventListener("input",e=>{const t=e.target;
     const ex=US_STATES.find(x=>x.toLowerCase()===q);if(ex)S.state=ex;changed();
     box.innerHTML=hits.slice(0,6).map(x=>`<button type="button" data-st="${esc(x)}">${esc(x)}</button>`).join("")}});
 $("qBody").addEventListener("keydown",e=>{if(e.target.id==="stQ"&&e.key==="Enter"){const f=$("stRes").querySelector("[data-st]");if(f&&!S.state){e.preventDefault();e.stopPropagation();f.click()}}},true);
+
+$("qBody").addEventListener("click",e=>{const T=e.target,stop=()=>{e.stopPropagation();e.preventDefault()},keep=()=>{const y=window.scrollY;renderQ();window.scrollTo(0,y)};
+  const sm=T.closest("[data-smore]");if(sm){stop();secMore[sm.dataset.smore]=true;keep();return}
+  const xc=T.closest("[data-xcat]");if(xc){stop();const k=xc.dataset.xcat,a=new Set(extraOn().map(c=>c.key));if(a.has(k)){a.delete(k);(S.where[k]||[]).forEach(n=>delete S.sys[n]);delete S.where[k]}else a.add(k);S.extraCats=[...a];xc.setAttribute("aria-pressed",a.has(k));changed();return}
+  const nn=T.closest(".sec2.one [data-none]");if(nn){stop();const k=nn.dataset.none,on=!(S.where[k]||[]).includes(NONE);(S.where[k]||[]).forEach(n=>{if(n!==NONE)delete S.sys[n]});if(on)S.where[k]=[NONE];else delete S.where[k];changed();refreshSec(k);err("qErr");if(on)setTimeout(()=>nextQ(),280);return}
+},true);
 $("qBody").addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("lg")){const b=t.closest("[data-tile]");t.outerHTML=mono(b?b.dataset.tile:"?")}},true);
 $("qBody").addEventListener("input",e=>{const t=e.target;
   if(t.matches("[data-sys-since]")){const n=t.dataset.sysSince;t.value=t.value.replace(/\D/g,"").slice(0,4);S.sys[n]=S.sys[n]||{};S.sys[n].since=t.value;const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.setAttribute("aria-pressed","false");ns.classList.remove("on")}changed();return}
@@ -1571,7 +1642,7 @@ async function switchBiz(id){if(id===C.id)return;try{const r=await run("resume",
 async function addBiz(){const b=$("addBiz");busy(b,true,"Adding…");
   try{const r=await run("addBusiness",K());C=r.client;S=Object.assign(blank(),C.state||{});fixS();toast("New business added. Tell us about it: about 6 minutes.");startQuiz()}
   catch(e){toast(e.message);busy(b,false)}}
-function startQuiz(){yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
+function startQuiz(){secMore={};yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
   const list=visible();let i=1;while(i<list.length-1&&!list[i].ok())i++;   // first unfinished step
   qi=progressPct()===0?0:i;show("vQuiz");renderQ()}
 async function accept(path,btn){if(!confirmInline(btn))return;
