@@ -639,6 +639,45 @@
  #p1c #vQuiz .qnav #qSkip{margin-left:0}
  #p1c #vQuiz .q h2{font-size:30px}
 }
+/* ===== Tap-first inputs ===== */
+#p1c #vQuiz .cheer{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#f0f9d9;color:#2f4a06;border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;font-weight:600;margin-bottom:-6px;animation:rise .4s ease}
+#p1c #vQuiz .cheer .ck{width:18px;height:18px;stroke:#4d7a0a;stroke-width:3;fill:none}
+#p1c #vQuiz .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#p1c #vQuiz .tgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
+@media (max-width:560px){#p1c #vQuiz .tgrid.ind{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+#p1c #vQuiz .opt.itile{min-height:112px;padding:14px 10px;align-items:center;justify-content:center;text-align:center;gap:6px}
+#p1c #vQuiz .opt.itile svg{width:32px;height:32px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+#p1c #vQuiz .opt.itile b{font-size:15px;line-height:1.2}
+#p1c #vQuiz .opt.itile small{font-size:12px;line-height:1.3}
+#p1c #vQuiz .opt.itile[aria-pressed="true"]::after{top:9px;right:9px;margin-top:0;width:20px;height:20px}
+@media (max-width:560px){#p1c #vQuiz .opt.itile{min-height:100px}#p1c #vQuiz .opt.itile small{display:none}}
+#p1c #vQuiz .tbtn{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:68px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .12s,background .12s,transform .1s}
+#p1c #vQuiz .tbtn b{font-family:var(--f-display);font-size:20px}#p1c #vQuiz .tbtn small{font-size:12.5px;color:var(--muted)}
+#p1c #vQuiz .tbtn:hover{border-color:var(--teal)}#p1c #vQuiz .tbtn:active{transform:scale(.97)}
+#p1c #vQuiz .tbtn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+#p1c #vQuiz .lnk2{align-self:flex-start;background:none;border:0;padding:4px 0;color:var(--teal);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#p1c #vQuiz .exact{display:flex;flex-direction:column;gap:10px}#p1c #vQuiz .exact>span{font-weight:600;font-size:14px;color:var(--muted)}
+#p1c #vQuiz .ypick{display:flex;flex-direction:column;gap:12px}
+#p1c #vQuiz .ydec{display:flex;flex-wrap:wrap;gap:8px}
+#p1c #vQuiz .ydec button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;min-height:50px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer}
+#p1c #vQuiz .ydec button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#p1c #vQuiz .yyrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px;animation:rise .25s ease}
+#p1c #vQuiz .yyrs button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:54px;font:inherit;font-weight:700;font-size:17px;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+#p1c #vQuiz .yyrs button:hover{border-color:var(--teal)}
+#p1c #vQuiz .yyrs button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff}
+@media (max-width:420px){#p1c #vQuiz .yyrs{grid-template-columns:repeat(4,minmax(0,1fr))}#p1c #vQuiz .ydec button{padding:0 14px;font-size:15px}}
+#p1c #vQuiz .ytip{margin:0!important}
+#p1c #vQuiz .nsure{align-self:flex-start;min-height:46px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:#fff;font-weight:600}
+#p1c #vQuiz .stbox{position:relative;display:flex;flex-direction:column;gap:8px}
+#p1c #vQuiz .stres{display:flex;flex-wrap:wrap;gap:8px}
+#p1c #vQuiz .stres button{border:2px solid var(--teal);background:var(--teal-soft);border-radius:999px;padding:0 16px;min-height:44px;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
+#p1c #vQuiz .chip .ord{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+#p1c #vQuiz .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14.5px;font-weight:600}
+#p1c #vQuiz .flow i{font-style:normal;color:var(--teal)}
+#p1c #vQuiz .chips.big .chip[aria-pressed="true"],#p1c #vQuiz .chip.on,#p1c #vQuiz .nsure[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+#p1c #vQuiz .chip[aria-pressed="true"] .ord{background:#fff;color:var(--teal)}
+@media (max-width:560px){#p1c #vQuiz .tgrid.ind{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#p1c #vQuiz .opt.itile{min-height:92px;padding:10px 6px}#p1c #vQuiz .opt.itile b{font-size:13.5px}#p1c #vQuiz .opt.itile svg{width:28px;height:28px}#p1c #vQuiz .opt.itile[aria-pressed="true"]::after{width:18px;height:18px;top:6px;right:6px}}
+#p1c #vQuiz .qblock>b .optl{font-family:var(--f-body);font-weight:500;font-size:14px;color:var(--muted)}
 /* ===== Messages ===== */
 #p1c .thread{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px 2px}
 #p1c .bub{max-width:88%;border-radius:16px;padding:10px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
@@ -1074,6 +1113,48 @@ function changed(){$("saved").classList.add("busy");$("saved").lastChild.textCon
 
 /* ======================= QUESTIONNAIRE STEPS ======================= */
 function optGrid(list,key,multi,cls){return `<div class="opts ${cls||""}">`+list.map(([v,sub])=>{const on=multi?S[key].includes(v):S[key]===v;return `<button type="button" class="opt" data-k="${key}" data-v="${esc(v)}" aria-pressed="${on}"${multi?' data-multi="1"':""}><b>${esc(v)}</b>${sub?`<small>${esc(sub)}</small>`:""}</button>`}).join("")+`</div>`}
+
+/* ---------- tap-first inputs ---------- */
+const TITLE_OPTS=["Owner","Co-owner / Partner","CEO / President","General manager","Office manager","Other"];
+const DESK_R=[["1–9",5],["10–19",15],["20–49",30],["50–99",75],["100–249",150],["250+",250]];
+const QUAL_ANY=["Legal","Accounting & finance","Healthcare","Energy","Engineering"];
+const ST_AB={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
+const HOW_OPTS={
+ howDay:["Customer calls or emails","Online request or booking","Referral or repeat customer","We quote or estimate","We sign a contract","We schedule the work","We do the work","We check quality","We invoice and collect","We follow up"],
+ howRecords:["Quotes & estimates","Invoices & receipts","Contracts","Emails with customers","Call recordings","Photos & videos","Support tickets","Schedules & dispatch","Reports","Drawings & plans","Client or patient notes","Spreadsheets"],
+ howFiles:["Pricing guides","How-to guides & SOPs","Checklists","Templates","Training materials","Troubleshooting notes","Past project files","Proposals that won","Vendor & supplier info"]};
+const USE_OPTS={"Email":["Customer email","Vendor email","Quotes & proposals","Internal email"],"File storage":["Contracts","Photos","Reports","Shared team files"],"Team chat":["Team messages","Job updates","Questions & answers"],"Phones":["Customer calls","Voicemail","Call recordings","Texting"],
+ "Video meetings":["Client meetings","Team meetings","Recordings"],"Customer tracking (CRM)":["Leads","Customer history","Sales pipeline"],"Accounting":["Invoices","Bills","Payroll","Reports"],"HR and payroll":["Payroll","Hiring","Employee records"],
+ "Job or project software":["Scheduling","Job tracking","Estimates","Dispatch"],"Industry software":["Core daily work","Client records","Scheduling","Billing"],"Calendars & scheduling":["Appointments","Team schedules"],"Support & customer service":["Support tickets","Customer questions","Live chat"],
+ "E-commerce & payments":["Orders","Payments","Inventory"],"Marketing, website & social":["Campaigns","Leads","Website"],"E-signature, forms & surveys":["Contracts","Intake forms","Surveys"],"Docs, AI & design":["Documents","Proposals","Designs"],"Cloud, databases & code":["Our own apps","Data storage","Backups"]};
+const DEF_USE=["Day-to-day work","Customer communication","Records & reporting","Scheduling"];
+const IC=d=>`<svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>`;
+const IND_IC={"Home services":'<path d="M4 15 16 5l12 10"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7"/>',"Construction":'<path d="M5 18a11 11 0 0 1 22 0"/><path d="M3 18h26v4H3z"/><path d="M13 8v6M19 8v6"/>',
+ "Legal":'<path d="M16 5v22M9 27h14M6 9h20"/><path d="M6 9l-4 9a4 4 0 0 0 8 0zM26 9l-4 9a4 4 0 0 0 8 0z"/>',"Accounting & finance":'<rect x="7" y="4" width="18" height="24" rx="2"/><path d="M11 9h10M11 15h2M16 15h2M11 20h2M16 20h2M11 24h2M16 24h6"/>',
+ "Insurance":'<path d="M16 4 5 8v7c0 7 5 11 11 13 6-2 11-6 11-13V8z"/><path d="m11 16 4 4 7-8"/>',"Healthcare":'<rect x="4" y="4" width="24" height="24" rx="6"/><path d="M16 10v12M10 16h12"/>',
+ "Logistics & trucking":'<path d="M3 8h16v14H3zM19 13h6l4 5v4H19"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/>',"Auto":'<path d="M5 20l2-7a3 3 0 0 1 3-2h12a3 3 0 0 1 3 2l2 7v5H5z"/><circle cx="10" cy="21" r="1.5"/><circle cx="22" cy="21" r="1.5"/><path d="M8 25v2M24 25v2"/>',
+ "Real estate":'<path d="M5 27V10l9-5v22M14 27h13V14l-13-4"/><path d="M9 12v1M9 17v1M9 22v1M19 17h3M19 22h3"/>',"Retail & e-commerce":'<path d="M5 6h3l3 15h14l3-10H10"/><circle cx="13" cy="26" r="2"/><circle cx="23" cy="26" r="2"/>',
+ "Professional services":'<rect x="4" y="10" width="24" height="16" rx="2"/><path d="M12 10V7h8v3M4 17h24"/>',"Security":'<rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4M16 19v3"/>',
+ "Energy":'<path d="M18 3 7 18h8l-2 11 12-16h-8z"/>',"Engineering":'<path d="M6 26 16 6l10 20"/><path d="M10 18h12"/><circle cx="16" cy="6" r="2"/>',"Other":'<circle cx="9" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="23" cy="16" r="2"/>'};
+let yDec={},deskExact={},titleOther=false;
+function getY(k){if(k.startsWith("sys|")){const d=S.sys[k.slice(4)]||{};return d.since||""}return S[k]||""}
+function setY(k,v){if(k.startsWith("sys|")){const n=k.slice(4);S.sys[n]=S.sys[n]||{};S.sys[n].since=v}else S[k]=v}
+function decOf(y){y=+y;if(!y)return "";return y<1970?"Earlier":String(Math.floor(y/10)*10)+"s"}
+function yearPick(k,from){const cur=getY(k),d=yDec[k]||decOf(cur),min=Math.max(1900,+from||1900);
+  const decs=[];for(let D=Math.floor(THIS_YEAR/10)*10;D>=1970;D-=10)if(D+9>=min)decs.push(D+"s");if(min<1970)decs.push("Earlier");
+  let yrs=[];if(d){const lo=d==="Earlier"?Math.max(min,1940):Math.max(min,parseInt(d,10)),hi=d==="Earlier"?1969:Math.min(THIS_YEAR,parseInt(d,10)+9);for(let y=hi;y>=lo;y--)yrs.push(y)}
+  return `<div class="ypick"><div class="ydec">${decs.map(x=>`<button type="button" data-ydec="${esc(k)}" data-d="${x}" aria-pressed="${d===x}">${x==="Earlier"?"Before 1970":x}</button>`).join("")}</div>`+
+   (d?`<div class="yyrs">${yrs.map(y=>`<button type="button" data-yv="${esc(k)}" data-y="${y}" aria-pressed="${String(cur)===String(y)}">${y}</button>`).join("")}</div>`:`<p class="hint ytip">Tap a decade, then the year.</p>`)+`</div>`}
+function deskPick(k){const ex=deskExact[k]||(S[k]!==""&&S[k]!=null&&!S[k+"R"]);
+  return `<div class="tgrid two">${DESK_R.map(([l,n])=>`<button type="button" class="tbtn" data-desk="${k}" data-n="${n}" data-l="${l}" aria-pressed="${S[k+"R"]===l}"><b>${l}</b><small>people</small></button>`).join("")}</div>`+
+   (ex?`<div class="exact"><span>Exact number</span>${stepper(k)}</div>`:`<button type="button" class="lnk2" data-exact="${k}">I know the exact number</button>`)}
+function multiPick(k){const pk=S[k+"Picks"]||[];const ord=k==="howDay";
+  return `<div class="chips big mp">${HOW_OPTS[k].map(o=>{const i=pk.indexOf(o);return `<button type="button" class="chip" data-mp="${k}" data-v="${esc(o)}" aria-pressed="${i>-1}">${ord&&i>-1?`<i class="ord">${i+1}</i>`:""}${esc(o)}</button>`}).join("")}</div>`+
+   (ord&&pk.length?`<div class="flow">${pk.map((x,i)=>`<span>${esc(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`:"")+
+   `<label class="f soft"><span>Anything to add? <span class="optl">(optional)</span></span><textarea class="inp" data-t="${k}Note" rows="2" placeholder="A few words is plenty"></textarea></label>`}
+function composeHow(k){const pk=S[k+"Picks"]||[],note=String(S[k+"Note"]||"").trim();S[k]=[pk.join(k==="howDay"?" → ":", "),note].filter(Boolean).join(k==="howDay"?". ":"; ")}
+function cheer(t){return t?`<div class="cheer">${CK}<span>${t}</span></div>`:""}
+function yearsOf(){const y=+S.startYear;return y&&y<=THIS_YEAR?(closed()&&+S.closedYear?+S.closedYear:THIS_YEAR)-y:0}
 const STEPS=[
  {id:"intro",render:()=>`<div class="eyebrow">Let's get started</div><h2>Answer a few quick questions and we'll prepare your offer.</h2>
    <ul class="next">
@@ -1084,30 +1165,30 @@ const STEPS=[
  {id:"name",render:()=>`<div class="eyebrow">About you</div><h2>First, what's your name?</h2>
    <div class="pair"><label class="f"><span class="sr">First name</span><input class="inp big" data-t="firstName" autocomplete="given-name" placeholder="First name"></label>
    <label class="f"><span class="sr">Last name</span><input class="inp big" data-t="lastName" autocomplete="family-name" placeholder="Last name"></label></div>
-   <label class="f soft"><span>Your title <span class="optl">(optional)</span></span><input class="inp" data-t="title" placeholder="Owner, CEO, Office manager…"></label>`,
+   <div class="qblock"><b>What's your role? <span class="optl">(optional)</span></b><div class="chips big">${TITLE_OPTS.map(t=>{const on=t==="Other"?(titleOther||(S.title&&!TITLE_OPTS.includes(S.title))):S.title===t;return `<button type="button" class="chip" data-ttl="${esc(t)}" aria-pressed="${!!on}">${esc(t)}</button>`}).join("")}</div>
+   ${titleOther||(S.title&&!TITLE_OPTS.includes(S.title))?`<input class="inp" data-t="title" placeholder="Your title">`:""}</div>`,
    ok:()=>!S.firstName.trim()?"Add your first name.":!S.lastName.trim()?"Add your last name.":""},
  {id:"company",render:()=>`<div class="eyebrow">Your business</div><h2>Nice to meet you${S.firstName?", "+esc(S.firstName):""}. What's your business called?</h2>
    <input class="inp big" data-t="company" autocomplete="organization" placeholder="Company name" aria-label="Company name">
    <label class="f soft"><span>Website <span class="optl">(optional)</span></span><input class="inp" data-t="website" placeholder="yourcompany.com" inputmode="url"></label>`,
    ok:()=>S.company.trim()?"":"Add your company name."},
- {id:"industry",render:()=>{if(!S.industry){try{const v=localStorage.getItem("p1_ind");if(v&&INDUSTRIES.some(x=>x[0]===v))S.industry=v}catch(e){}}return `<div class="eyebrow">Your industry</div><h2>What kind of business is ${esc(S.company||"it")}?</h2>`+optGrid(INDUSTRIES,"industry")},ok:()=>S.industry?"":"Pick the closest one.",auto:true},
- {id:"location",render:()=>`<div class="eyebrow">Location</div><h2>Where is ${esc(S.company||"your business")} based?</h2>
+ {id:"industry",render:()=>{if(!S.industry){try{const v=localStorage.getItem("p1_ind");if(v&&INDUSTRIES.some(x=>x[0]===v))S.industry=v}catch(e){}}return `<div class="eyebrow">Your industry</div><h2>What kind of business is ${esc(S.company||"it")}?</h2><div class="tgrid ind">${INDUSTRIES.map(([v,sub])=>`<button type="button" class="opt itile" data-k="industry" data-v="${esc(v)}" aria-pressed="${S.industry===v}">${IC(IND_IC[v]||IND_IC.Other)}<b>${esc({"Accounting & finance":"Accounting","Logistics & trucking":"Logistics","Professional services":"Professional","Retail & e-commerce":"Retail","Other":"Something else"}[v]||v)}</b><small>${esc(sub||"")}</small></button>`).join("")}</div>`},ok:()=>S.industry?"":"Pick the closest one.",auto:true},
+ {id:"location",render:()=>`<div class="eyebrow">Location</div>${cheer(QUAL_ANY.includes(S.industry)?"Good news: "+esc(S.industry.toLowerCase())+" businesses can qualify at any size.":"")}<h2>Where is ${esc(S.company||"your business")} based?</h2>
    <div class="pair"><label class="f"><span class="sr">City</span><input class="inp big" data-t="city" autocomplete="address-level2" placeholder="City"></label>
-   <label class="f"><span class="sr">State</span><select class="inp big" data-t="state" autocomplete="address-level1"><option value="">State</option>${US_STATES.map(x=>`<option${S.state===x?" selected":""}>${x}</option>`).join("")}</select></label></div>`,
+   <div class="stbox"><label class="sr" for="stQ">State</label><input class="inp big" id="stQ" placeholder="State" autocomplete="off" value="${esc(S.state)}"><div class="stres" id="stRes"></div></div></div>`,
    ok:()=>!S.city.trim()?"Add your city.":!S.state?"Choose your state.":""},
  {id:"phone",render:()=>`<div class="eyebrow">Contact</div><h2>What's the best number to reach you?</h2>
    <input class="inp big" data-t="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" aria-label="Phone">
    <p class="hint">Optional. We only call about your offer, never to sell you anything else.</p>`,ok:()=>"",skippable:true},
  {id:"startYear",render:()=>`<div class="eyebrow">Your history</div><h2>What year did ${esc(S.company||"your company")} start?</h2>
-   <input class="inp big yearin" data-t="startYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2012" aria-label="Year started">
-   <p class="hint">Every year of records counts, so a best guess is fine.</p>`,ok:()=>yearErr(S.startYear,"the year you started")},
- {id:"operating",render:()=>`<div class="eyebrow">Your history</div><h2>Is ${esc(S.company||"the company")} still operating?</h2>
+${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),autoYear:true},
+ {id:"operating",render:()=>`<div class="eyebrow">Your history</div>${cheer(yearsOf()>=2?yearsOf()+" years of business history. That's valuable.":"")}<h2>Is ${esc(S.company||"the company")} still operating?</h2>
    <div class="opts stack">${[["Yes","Yes, still operating"],["No","No, it's closed or sold"]].map(([v,l])=>`<button type="button" class="opt" data-pick="operating" data-v="${v}" aria-pressed="${S.operating===v}"><b>${l}</b></button>`).join("")}</div>`,
    ok:()=>S.operating?"":"Choose one.",auto:true},
  {id:"closedYear",skip:()=>!closed(),render:()=>`<div class="eyebrow">Your history</div><h2>What year did it close or sell?</h2>
-   <input class="inp big yearin" data-t="closedYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2021" aria-label="Year closed">
+   ${yearPick("closedYear",S.startYear)}
    <div class="note"><span class="ico">i</span><span><b>Your records can still be valuable.</b> Years of real work don't lose their value when a business closes.</span></div>`,
-   ok:()=>yearErr(S.closedYear,"the year it closed")||(+S.closedYear<+S.startYear?"That's before the year you started.":"")},
+   ok:()=>yearErr(S.closedYear,"the year it closed")||(+S.closedYear<+S.startYear?"That's before the year you started.":""),autoYear:true},
  {id:"recordsAccess",skip:()=>!closed(),render:()=>`<div class="eyebrow">Your history</div><h2>Can you still get into the old records?</h2>
    <p class="lede">Old email accounts, shared drives, software logins or backups all count.</p>
    <div class="opts stack">${[["Yes","Yes, most of them"],["Some","Some of them"],["No","Not right now"]].map(([v,l])=>`<button type="button" class="opt" data-pick="recordsAccess" data-v="${v}" aria-pressed="${S.recordsAccess===v}"><b>${l}</b></button>`).join("")}</div>`,
@@ -1117,19 +1198,19 @@ const STEPS=[
    <div class="chips big" id="titles">${[...ttl,...custom].map(t=>`<button type="button" class="chip" data-title="${esc(t)}" aria-pressed="${S.jobTitles.includes(t)}">${esc(t)}</button>`).join("")}<button type="button" class="chip dash" data-other-title="1">+ Other</button></div>
    <div class="other" id="otherTitle" hidden><input class="inp" placeholder="Job title"><button type="button" class="btn" data-add-title="1" style="min-height:48px;padding:8px 18px">Add</button></div>`},
    ok:()=>S.jobTitles.length?"":"Tap at least one role."},
- {id:"deskNow",skip:()=>closed(),render:()=>`<div class="eyebrow">Your desk team</div><h2>How many people work at a desk today?</h2>${stepper("deskNow")}<p class="hint">Count everyone in those roles. A best guess is fine.</p>`,
-   ok:()=>S.deskNow===""||S.deskNow==null?"Add a number (a best guess is fine).":""},
- {id:"deskPeak",render:()=>`<div class="eyebrow">Your desk team</div><h2>What's the most desk staff you've ever had?</h2>${stepper("deskPeak")}
-   <label class="f soft"><span>Around what year? <span class="optl">(optional)</span></span><input class="inp yearin" data-t="peakYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2019"></label>`,
-   ok:()=>S.deskPeak===""||S.deskPeak==null?"Add a number (a best guess is fine).":!closed()&&+S.deskPeak<+S.deskNow?"Your most ever should be at least "+S.deskNow+".":S.peakYear&&yearErr(S.peakYear,"the year")?yearErr(S.peakYear,"the year"):""},
+ {id:"deskNow",skip:()=>closed(),render:()=>`<div class="eyebrow">Your desk team</div><h2>How many people work at a desk today?</h2>${deskPick("deskNow")}`,
+   ok:()=>S.deskNow===""||S.deskNow==null?"Tap a range (a best guess is fine).":""},
+ {id:"deskPeak",render:()=>`<div class="eyebrow">Your desk team</div><h2>${closed()?"At its busiest, how many people worked at a desk?":"What's the most desk staff you've ever had?"}</h2>${deskPick("deskPeak")}`,
+   ok:()=>S.deskPeak===""||S.deskPeak==null?"Tap a range (a best guess is fine).":!closed()&&+S.deskPeak<+S.deskNow?"Your most ever should be at least as many as today.":""},
+ {id:"peakYear",skip:()=>!S.deskPeak||(!closed()&&!!S.deskPeakR&&S.deskPeakR===S.deskNowR),render:()=>`<div class="eyebrow">Your desk team</div><h2>Around what year was your team biggest?</h2>${yearPick("peakYear",S.startYear)}`,ok:()=>S.peakYear?yearErr(S.peakYear,"the year"):"",autoYear:true,skippable:true},
  {id:"tools",wide:true,render:renderTools,
    ok:()=>{const open=CATALOG.filter(c=>c.req&&!(S.where[c.key]||[]).length).map(c=>c.label);return open.length?`Pick a system or tap "We don't use one" for: ${open.join(", ")}.`:""}},
  {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.map((p,i)=>({id:"sys:"+p.n,render:()=>sysStep(p,i,L.length),
-   ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Add a year, or tap Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}}))},
+   ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}}))},
    ok:()=>{const m=dated().filter(p=>{const d=S.sys[p.n]||{};return !d.since||!d.access});return m.length?"Add details for "+m[0].n+".":""}},
- {id:"howDay",render:()=>howStep("howDay","How does a typical job go, from first contact to done?","e.g. A customer calls, we quote by email, schedule the crew, finish the work and send the invoice."),ok:()=>"",skippable:true},
+ {id:"howDay",render:()=>howStep("howDay","How does a typical job go?","e.g. A customer calls, we quote by email, schedule the crew, finish the work and send the invoice."),ok:()=>"",skippable:true},
  {id:"howRecords",render:()=>howStep("howRecords","What records does your team create along the way?","e.g. Quotes, emails with customers, project photos, invoices, support tickets, call recordings."),ok:()=>"",skippable:true},
- {id:"howFiles",render:()=>howStep("howFiles","What's in your files that a new hire wouldn't know?","e.g. How we price jobs, how we fix common problems, checklists we've built over the years."),ok:()=>"",skippable:true},
+ {id:"howFiles",render:()=>howStep("howFiles","What know-how lives in your files?","e.g. How we price jobs, how we fix common problems, checklists we've built over the years."),ok:()=>"",skippable:true},
  {id:"heard",render:()=>`<div class="eyebrow">Almost done</div><h2>How did you hear about us?</h2><div class="opts stack">${HEARD.map(h=>`<button type="button" class="opt" data-pick="heard" data-v="${esc(h)}" aria-pressed="${S.heard===h}"><b>${esc(h)}</b></button>`).join("")}</div>`,
    ok:()=>"",auto:true,skippable:true},
  {id:"confirm",render:()=>`<div class="eyebrow">Last step</div><h2>Two quick confirmations.</h2><div class="opts stack">
@@ -1138,21 +1219,21 @@ const STEPS=[
    ok:()=>!S.authorized?"Please confirm you can represent the business.":!S.contactOk?"Please allow us to email you about your offer.":"",next:"Review my answers"},
  {id:"review",render:()=>{const rows=[["You",[[S.firstName,S.lastName].filter(Boolean).join(" "),S.title].filter(Boolean).join(", ")+(S.phone?" · "+S.phone:""),"name"],["Business",[S.company,S.website].filter(Boolean).join(" · ")+"\n"+[S.city,S.state].filter(Boolean).join(", "),"company"],["Industry",S.industry,"industry"],
      ["History",histLine(S),"startYear"],...(closed()?[["Access to old records",{Yes:"Yes, most of them",Some:"Some of them",No:"Not right now"}[S.recordsAccess]||"","recordsAccess"]]:[]),
-     ["Desk team",teamLine(S),"deskPeak"],["Desk roles",S.jobTitles.join(", "),"titles"],
+     ["Desk team",teamLine(S),closed()?"deskPeak":"deskNow"],["Desk roles",S.jobTitles.join(", "),"titles"],
      ["Tools",picked().map(p=>{const d=S.sys[p.n]||{};return p.n+(d.since?" · since "+d.since:"")+(d.access==="No"?" · no access":"")+(d.use?" · "+d.use:"")}).join("\n")||"None","tools"],
      ["How your business works",[S.howDay,S.howRecords,S.howFiles].filter(Boolean).join("\n\n")||"Skipped (you can add this later)","howDay"]];
    return `<div class="eyebrow">Review</div><h2>Does this look right?</h2><p class="lede">Next, you'll sign your client agreement (about 5 minutes). Then we prepare your offer, usually within ${esc(CTX.offerDays)}.</p><dl class="rv">`+rows.map(([k,v,go])=>`<div class="rvrow"><dt>${esc(k)}</dt><dd>${esc(v)}</dd><button type="button" class="link" data-edit="${go}">Edit</button></div>`).join("")+`</dl>`},ok:()=>"",next:"Submit and continue"}
 ];
 function yearErr(v,what){v=String(v||"").trim();if(!v)return "Add "+what+".";if(!/^\d{4}$/.test(v)||+v<1900||+v>THIS_YEAR)return "Enter a 4-digit year, like 2012.";return ""}
 function stepper(k){return `<div class="stepper"><button type="button" class="stp" data-stp="${k}" data-d="-1" aria-label="Fewer">−</button><input class="inp big num" data-t="${k}" type="text" inputmode="numeric" placeholder="0" aria-label="Number of people"><button type="button" class="stp" data-stp="${k}" data-d="1" aria-label="More">+</button></div>`}
-function howStep(k,q,ph){return `<div class="eyebrow">How your business works</div><h2>${q}</h2><textarea class="inp big" data-t="${k}" rows="4" placeholder="${esc(ph)}"></textarea><p class="hint">A sentence or two is plenty. Buyers value this most, but you can skip it.</p>`}
-function sysStep(p,i,n){const d=S.sys[p.n]||{};return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div></div>
-   <h2>Since what year have you used ${esc(p.n)}?</h2>
-   <div class="yrrow"><input class="inp big yearin" data-sys-since="${esc(p.n)}" inputmode="numeric" maxlength="4" placeholder="e.g. 2015" value="${d.since&&d.since!=="Not sure"?esc(d.since):""}" aria-label="Year"><button type="button" class="chip${d.since==="Not sure"?" on":""}" data-sys-ns="${esc(p.n)}" aria-pressed="${d.since==="Not sure"}">Not sure</button></div>
-   <div class="qblock"><b>Can someone still log in and see the old records?</b><div class="opts two">${["Yes","No"].map(v=>`<button type="button" class="opt" data-sys-acc="${esc(p.n)}" data-v="${v}" aria-pressed="${d.access===v}"><b>${v==="Yes"?"Yes":"No"}</b></button>`).join("")}</div></div>
-   <label class="f soft"><span>What do you use it for? <span class="optl">(optional)</span></span><input class="inp" data-sys-use="${esc(p.n)}" value="${esc(d.use||"")}" placeholder="e.g. ${esc(USE_EG[p.area]||"day-to-day work")}"></label>`}
+function howStep(k,q,ph){if(!S[k+"Picks"]){S[k+"Picks"]=[];if(S[k]&&!S[k+"Note"])S[k+"Note"]=S[k]}return `<div class="eyebrow">How your business works</div><h2>${q}</h2><p class="lede">${k==="howDay"?"Tap the steps in order.":"Tap all that apply."}</p>`+multiPick(k)}
+function sysStep(p,i,n){const d=S.sys[p.n]||{},uses=(d.use||"").split(", ").filter(Boolean),opts=USE_OPTS[p.area]||DEF_USE;return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div></div>
+   <h2>Since when have you used ${esc(p.n)}?</h2>
+   ${yearPick("sys|"+p.n)}<button type="button" class="chip nsure${d.since==="Not sure"?" on":""}" data-sys-ns="${esc(p.n)}" aria-pressed="${d.since==="Not sure"}">Not sure</button>
+   <div class="qblock"><b>Can someone still log in and see the old records?</b><div class="tgrid two">${["Yes","No"].map(v=>`<button type="button" class="tbtn" data-sys-acc="${esc(p.n)}" data-v="${v}" aria-pressed="${d.access===v}"><b>${v}</b></button>`).join("")}</div></div>
+   <div class="qblock"><b>What do you use it for? <span class="optl">(optional)</span></b><div class="chips big">${opts.map(o=>`<button type="button" class="chip" data-sys-use2="${esc(p.n)}" data-v="${esc(o)}" aria-pressed="${uses.includes(o)}">${esc(o)}</button>`).join("")}</div></div>`}
 const histLine=a=>a.startYear?("Started "+a.startYear+(a.operating==="No"?" · closed or sold "+(a.closedYear||""):a.operating==="Yes"?" · still operating":"")):"";
-const teamLine=a=>[a.operating!=="No"&&a.deskNow!==""&&a.deskNow!=null?a.deskNow+" now":"",a.deskPeak?"peak of "+a.deskPeak+(a.peakYear?" in "+a.peakYear:""):""].filter(Boolean).join(" · ");
+const teamLine=a=>[a.operating!=="No"&&a.deskNow!==""&&a.deskNow!=null?(a.deskNowR||a.deskNow)+" now":"",a.deskPeak?"peak of "+(a.deskPeakR||a.deskPeak)+(a.peakYear?" in "+a.peakYear:""):""].filter(Boolean).join(" · ");
 const visible=()=>STEPS.filter(s=>!s.skip||!s.skip()).flatMap(s=>s.expand?s.expand():[s]);
 function renderQ(){const list=visible();qi=Math.max(0,Math.min(qi,list.length-1));const st=list[qi];
   $("qBody").innerHTML=`<div class="q">${st.render()}</div>`;err("qErr");$("vQuiz").classList.toggle("wide",!!st.wide);if(st.id==="tools")pickedCount();
@@ -1188,6 +1269,28 @@ $("qBody").addEventListener("click",e=>{
   if(yr&&e.target.closest("[data-acc]")){const n=yr.dataset.n;S.sys[n]=S.sys[n]||{};S.sys[n].access=e.target.closest("[data-acc]").dataset.acc;changed();renderQ();return}
   const ed=e.target.closest("[data-edit]");if(ed){const L=visible();let j=L.findIndex(s=>s.id===ed.dataset.edit);if(j<0)j=L.findIndex(s=>s.id==="tools");qi=Math.max(0,j);renderQ();scrollUp()}
 });
+
+$("qBody").addEventListener("click",e=>{const T=e.target,st=()=>visible()[qi],stop=()=>{e.stopPropagation();e.preventDefault()},keep=()=>{const y=window.scrollY;renderQ();window.scrollTo(0,y)};
+  const tt=T.closest("[data-ttl]");if(tt){stop();const v=tt.dataset.ttl;if(v==="Other"){titleOther=true;if(TITLE_OPTS.includes(S.title))S.title=""}else{titleOther=false;S.title=S.title===v?"":v}changed();keep();if(v==="Other"){const i=$("qBody").querySelector('[data-t="title"]');i&&i.focus()}return}
+  const yd=T.closest("[data-ydec]");if(yd){stop();yDec[yd.dataset.ydec]=yd.dataset.d;keep();return}
+  const yv=T.closest("[data-yv]");if(yv){stop();const k=yv.dataset.yv;setY(k,yv.dataset.y);changed();err("qErr");yv.parentElement.querySelectorAll("[data-yv]").forEach(x=>x.setAttribute("aria-pressed",x===yv));
+    if(k.startsWith("sys|")){const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.classList.remove("on");ns.setAttribute("aria-pressed","false")}return}
+    if(st().autoYear)setTimeout(()=>nextQ(),260);return}
+  const dk=T.closest("[data-desk]");if(dk){stop();const k=dk.dataset.desk;S[k]=dk.dataset.n;S[k+"R"]=dk.dataset.l;deskExact[k]=false;changed();dk.parentElement.querySelectorAll("[data-desk]").forEach(x=>x.setAttribute("aria-pressed",x===dk));
+    const m=st().ok();if(m)err("qErr",m);else{err("qErr");setTimeout(()=>nextQ(),260)}return}
+  const ex=T.closest("[data-exact]");if(ex){stop();deskExact[ex.dataset.exact]=true;keep();return}
+  const sp=T.closest("[data-stp]");if(sp){const k=sp.dataset.stp;S[k+"R"]="";$("qBody").querySelectorAll(`[data-desk="${k}"]`).forEach(x=>x.setAttribute("aria-pressed","false"));return}
+  const mp=T.closest("[data-mp]");if(mp){stop();const k=mp.dataset.mp,v=mp.dataset.v,a=S[k+"Picks"]=S[k+"Picks"]||[],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);composeHow(k);changed();keep();return}
+  const su=T.closest("[data-sys-use2]");if(su){stop();const n=su.dataset.sysUse2,d=S.sys[n]=S.sys[n]||{},a=(d.use||"").split(", ").filter(Boolean),i=a.indexOf(su.dataset.v);i<0?a.push(su.dataset.v):a.splice(i,1);d.use=a.join(", ");su.setAttribute("aria-pressed",i<0);changed();return}
+  const sb=T.closest("[data-st]");if(sb){stop();S.state=sb.dataset.st;const q=$("stQ");if(q)q.value=S.state;$("stRes").innerHTML="";changed();err("qErr");return}
+},true);
+$("qBody").addEventListener("input",e=>{const t=e.target;
+  if(t.matches('[data-t$="Note"]')){const k=t.dataset.t.replace(/Note$/,"");if(HOW_OPTS[k]){S[t.dataset.t]=t.value;composeHow(k);changed()}}
+  if(t.id==="stQ"){const q=t.value.trim().toLowerCase(),box=$("stRes");S.state="";const ab=ST_AB[q.toUpperCase()];
+    const hits=!q?[]:US_STATES.filter(x=>x.toLowerCase().startsWith(q)).concat(US_STATES.filter(x=>!x.toLowerCase().startsWith(q)&&x.toLowerCase().includes(q)));if(ab&&!hits.includes(ab))hits.unshift(ab);
+    const ex=US_STATES.find(x=>x.toLowerCase()===q);if(ex)S.state=ex;changed();
+    box.innerHTML=hits.slice(0,6).map(x=>`<button type="button" data-st="${esc(x)}">${esc(x)}</button>`).join("")}});
+$("qBody").addEventListener("keydown",e=>{if(e.target.id==="stQ"&&e.key==="Enter"){const f=$("stRes").querySelector("[data-st]");if(f&&!S.state){e.preventDefault();e.stopPropagation();f.click()}}},true);
 $("qBody").addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("lg")){const b=t.closest("[data-tile]");t.outerHTML=mono(b?b.dataset.tile:"?")}},true);
 $("qBody").addEventListener("input",e=>{const t=e.target;
   if(t.matches("[data-sys-since]")){const n=t.dataset.sysSince;t.value=t.value.replace(/\D/g,"").slice(0,4);S.sys[n]=S.sys[n]||{};S.sys[n].since=t.value;const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.setAttribute("aria-pressed","false");ns.classList.remove("on")}changed();return}
@@ -1468,7 +1571,7 @@ async function switchBiz(id){if(id===C.id)return;try{const r=await run("resume",
 async function addBiz(){const b=$("addBiz");busy(b,true,"Adding…");
   try{const r=await run("addBusiness",K());C=r.client;S=Object.assign(blank(),C.state||{});fixS();toast("New business added. Tell us about it: about 6 minutes.");startQuiz()}
   catch(e){toast(e.message);busy(b,false)}}
-function startQuiz(){S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
+function startQuiz(){yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
   const list=visible();let i=1;while(i<list.length-1&&!list[i].ok())i++;   // first unfinished step
   qi=progressPct()===0?0:i;show("vQuiz");renderQ()}
 async function accept(path,btn){if(!confirmInline(btn))return;
