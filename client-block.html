@@ -733,6 +733,13 @@
 #p1c #vQuiz .ocgrid .oc[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
 #p1c #vQuiz .ocgrid .oc[aria-pressed="true"]::after{border-color:var(--teal);background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 @media (max-width:560px){#p1c #vQuiz .ocgrid .oc small{display:none}#p1c #vQuiz .ocgrid .oc{min-height:92px}}
+#p1c #vQuiz .zipin.big{max-width:240px;font-size:26px;letter-spacing:.12em;font-weight:700}
+#p1c #vQuiz .zipin.big::placeholder{letter-spacing:normal;font-weight:400;font-size:20px}
+#p1c #vQuiz #zipOut{display:flex;flex-direction:column;gap:12px}
+#p1c #vQuiz .zipcard{display:flex;align-items:center;gap:14px;background:var(--teal-soft);border:2px solid var(--teal);border-radius:16px;padding:16px 18px;max-width:520px;animation:rise .3s ease}
+#p1c #vQuiz .zipcard>.ck{width:26px;height:26px;flex:0 0 26px;stroke:#fff;stroke-width:3;fill:none;background:var(--teal);border-radius:50%;padding:5px}
+#p1c #vQuiz .zipcard b{display:block;font-family:var(--f-display);font-size:19px}#p1c #vQuiz .zipcard span{font-size:14px;color:var(--muted)}
+#p1c #vQuiz .ziphint{margin:0!important}
 /* ===== Messages ===== */
 #p1c .thread{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px 2px}
 #p1c .bub{max-width:88%;border-radius:16px;padding:10px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
@@ -1224,6 +1231,18 @@ function secStep(c,i,n){const sel=S.where[c.key]||[],items=secItems(c),mine=c.ke
    ${hid>0?`<button type="button" class="lnk2" data-smore="${esc(c.key)}">Show ${hid} more</button>`:""}
    <div class="secfoot">${c.req?`<button type="button" class="none oc wide${sel.includes(NONE)?" on":""}" data-none="${esc(c.key)}">${sel.includes(NONE)?CK+" We don't use one":"We don't use one"}</button>`:""}
    <button type="button" class="lnk2" data-addk="${esc(c.key)}">+ Add one that's not listed</button><span class="addrow" hidden><input class="inp" placeholder="System name"><button type="button" class="btn" data-addgo="${esc(c.key)}">Add</button></span></div></section>`}
+
+let zipBusy=false,zipManual=false,zipPlaces=[];
+function zipOut(){if(zipBusy)return `<p class="hint ziphint">Looking up your ZIP…</p>`;
+  if(zipManual)return `<p class="hint ziphint">${S.zip&&S.zip.length===5&&!S.city?"We couldn't find that ZIP. Pick your state and city below.":"Pick your state and enter your city."}</p><div class="pair"><label class="f"><span class="sr">State</span><select class="inp big" data-t="state"><option value="">State</option>${US_STATES.map(x=>`<option${S.state===x?" selected":""}>${esc(x)}</option>`).join("")}</select></label><label class="f"><span class="sr">City</span><input class="inp big" data-t="city" autocomplete="address-level2" placeholder="City" value="${esc(S.city||"")}"></label></div>`;
+  if(S.city&&S.state)return `<div class="zipcard">${CK}<div><b>${esc(S.city)}, ${esc(S.state)}</b><span>That's where you're based</span></div></div>`+
+    (zipPlaces.length>1?`<div class="chips big">${zipPlaces.map(c=>`<button type="button" class="chip" data-zcity="${esc(c)}" aria-pressed="${S.city===c}">${esc(c)}</button>`).join("")}</div>`:"")+
+    `<button type="button" class="lnk2" data-zmanual="1">Not right? Choose your city and state</button>`;
+  return `<button type="button" class="lnk2" data-zmanual="1">I don't know my ZIP</button>`}
+function zipLookup(z){zipBusy=true;zipPlaces=[];const out=$("zipOut");if(out)out.innerHTML=zipOut();
+  fetch("https://api.zippopotam.us/us/"+z).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const pl=(d.places||[]).map(p=>p["place name"]);if(!pl.length)throw 0;
+    zipBusy=false;zipManual=false;zipPlaces=[...new Set(pl)];S.city=zipPlaces[0];S.state=d.places[0].state;changed();err("qErr")})
+  .catch(()=>{zipBusy=false;zipManual=true;S.city="";changed()}).finally(()=>{const o=$("zipOut");if(o&&S.zip===z)o.innerHTML=zipOut()})}
 const STEPS=[
  {id:"intro",render:()=>`<div class="eyebrow">Let's get started</div><h2>Answer a few quick questions and we'll prepare your offer.</h2>
    <ul class="next">
@@ -1242,10 +1261,10 @@ const STEPS=[
    <label class="f soft"><span>Website <span class="optl">(optional)</span></span><input class="inp" data-t="website" placeholder="yourcompany.com" inputmode="url"></label>`,
    ok:()=>S.company.trim()?"":"Add your company name."},
  {id:"industry",render:()=>{if(!S.industry){try{const v=localStorage.getItem("p1_ind");if(v&&INDUSTRIES.some(x=>x[0]===v))S.industry=v}catch(e){}}return `<div class="eyebrow">Your industry</div><h2>What kind of business is ${esc(S.company||"it")}?</h2><div class="tgrid ind">${INDUSTRIES.map(([v,sub])=>`<button type="button" class="opt itile" data-k="industry" data-v="${esc(v)}" aria-pressed="${S.industry===v}">${IC(IND_IC[v]||IND_IC.Other)}<b>${esc({"Accounting & finance":"Accounting","Logistics & trucking":"Logistics","Professional services":"Professional","Retail & e-commerce":"Retail","Other":"Something else"}[v]||v)}</b><small>${esc(sub||"")}</small></button>`).join("")}</div>`},ok:()=>S.industry?"":"Pick the closest one.",auto:true},
- {id:"location",render:()=>`<div class="eyebrow">Location</div>${cheer(QUAL_ANY.includes(S.industry)?"Good news: "+esc(S.industry.toLowerCase())+" businesses can qualify at any size.":"")}<h2>Where is ${esc(S.company||"your business")} based?</h2>
-   <div class="pair"><label class="f"><span class="sr">City</span><input class="inp big" data-t="city" autocomplete="address-level2" placeholder="City"></label>
-   <div class="stbox"><label class="sr" for="stQ">State</label><input class="inp big" id="stQ" placeholder="State" autocomplete="off" value="${esc(S.state)}"><div class="stres" id="stRes"></div></div></div>`,
-   ok:()=>!S.city.trim()?"Add your city.":!S.state?"Choose your state.":""},
+ {id:"location",render:()=>`<div class="eyebrow">Location</div>${cheer(QUAL_ANY.includes(S.industry)?"Good news: "+esc(S.industry.toLowerCase())+" businesses can qualify at any size.":"")}<h2>What's the ZIP code for ${esc(S.company||"your business")}?</h2>
+   <input class="inp big zipin" data-zip="1" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code" aria-label="ZIP code" value="${esc(S.zip||"")}">
+   <div id="zipOut">${zipOut()}</div>`,
+   ok:()=>zipBusy?"One moment, looking up your ZIP…":!zipManual&&!/^\d{5}$/.test(S.zip||"")&&!(S.city&&S.state)?"Enter your 5-digit ZIP code.":!S.city.trim()?"Add your city.":!S.state?"Choose your state.":""},
  {id:"phone",render:()=>`<div class="eyebrow">Contact</div><h2>What's the best number to reach you?</h2>
    <input class="inp big" data-t="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" aria-label="Phone">
    <p class="hint">Optional. We only call about your offer, never to sell you anything else.</p>`,ok:()=>"",skippable:true},
@@ -1289,7 +1308,7 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
    <button type="button" class="opt tick" data-tog="authorized" aria-pressed="${!!S.authorized}"><b>I own this business or I'm authorized to represent it.</b></button>
    <button type="button" class="opt tick" data-tog="contactOk" aria-pressed="${!!S.contactOk}"><b>It's OK to email me about my offer.</b></button></div>`,
    ok:()=>!S.authorized?"Please confirm you can represent the business.":!S.contactOk?"Please allow us to email you about your offer.":"",next:"Review my answers"},
- {id:"review",render:()=>{const rows=[["You",[[S.firstName,S.lastName].filter(Boolean).join(" "),S.title].filter(Boolean).join(", ")+(S.phone?" · "+S.phone:""),"name"],["Business",[S.company,S.website].filter(Boolean).join(" · ")+"\n"+[S.city,S.state].filter(Boolean).join(", "),"company"],["Industry",S.industry,"industry"],
+ {id:"review",render:()=>{const rows=[["You",[[S.firstName,S.lastName].filter(Boolean).join(" "),S.title].filter(Boolean).join(", ")+(S.phone?" · "+S.phone:""),"name"],["Business",[S.company,S.website].filter(Boolean).join(" · ")+"\n"+[S.city,[S.state,S.zip].filter(Boolean).join(" ")].filter(Boolean).join(", "),"location"],["Industry",S.industry,"industry"],
      ["History",histLine(S),"startYear"],...(closed()?[["Access to old records",{Yes:"Yes, most of them",Some:"Some of them",No:"Not right now"}[S.recordsAccess]||"","recordsAccess"]]:[]),
      ["Desk team",teamLine(S),closed()?"deskPeak":"deskNow"],["Desk roles",S.jobTitles.join(", "),"titles"],
      ["Tools",picked().map(p=>{const d=S.sys[p.n]||{};return p.n+(d.since?" · since "+d.since:"")+(d.access==="No"?" · no access":"")+(d.use?" · "+d.use:"")}).join("\n")||"None","tools"],
@@ -1369,6 +1388,12 @@ $("qBody").addEventListener("click",e=>{const T=e.target,stop=()=>{e.stopPropaga
   const xc=T.closest("[data-xcat]");if(xc){stop();const k=xc.dataset.xcat,a=new Set(extraOn().map(c=>c.key));if(a.has(k)){a.delete(k);(S.where[k]||[]).forEach(n=>delete S.sys[n]);delete S.where[k]}else a.add(k);S.extraCats=[...a];xc.setAttribute("aria-pressed",a.has(k));changed();return}
   const nn=T.closest(".sec2.one [data-none]");if(nn){stop();const k=nn.dataset.none,on=!(S.where[k]||[]).includes(NONE);(S.where[k]||[]).forEach(n=>{if(n!==NONE)delete S.sys[n]});if(on)S.where[k]=[NONE];else delete S.where[k];changed();refreshSec(k);err("qErr");if(on)setTimeout(()=>nextQ(),280);return}
 },true);
+
+$("qBody").addEventListener("input",e=>{const t=e.target;if(!t.matches("[data-zip]"))return;const v=t.value.replace(/\D/g,"").slice(0,5);if(v!==t.value)t.value=v;
+  if(v===S.zip)return;S.zip=v;zipPlaces=[];if(!zipManual){S.city="";S.state=""}changed();
+  if(v.length===5){zipLookup(v);t.blur()}else{const o=$("zipOut");if(o&&!zipManual)o.innerHTML=zipOut()}});
+$("qBody").addEventListener("click",e=>{const zm=e.target.closest("[data-zmanual]");if(zm){e.stopPropagation();zipManual=true;const o=$("zipOut");if(o)o.innerHTML=zipOut();return}
+  const zc=e.target.closest("[data-zcity]");if(zc){e.stopPropagation();S.city=zc.dataset.zcity;changed();const o=$("zipOut");if(o)o.innerHTML=zipOut()}},true);
 $("qBody").addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("lg")){const b=t.closest("[data-tile]");t.outerHTML=mono(b?b.dataset.tile:"?")}},true);
 $("qBody").addEventListener("input",e=>{const t=e.target;
   if(t.matches("[data-sys-since]")){const n=t.dataset.sysSince;t.value=t.value.replace(/\D/g,"").slice(0,4);S.sys[n]=S.sys[n]||{};S.sys[n].since=t.value;const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.setAttribute("aria-pressed","false");ns.classList.remove("on")}changed();return}
@@ -1649,7 +1674,7 @@ async function switchBiz(id){if(id===C.id)return;try{const r=await run("resume",
 async function addBiz(){const b=$("addBiz");busy(b,true,"Adding…");
   try{const r=await run("addBusiness",K());C=r.client;S=Object.assign(blank(),C.state||{});fixS();toast("New business added. Tell us about it: about 6 minutes.");startQuiz()}
   catch(e){toast(e.message);busy(b,false)}}
-function startQuiz(){secMore={};yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
+function startQuiz(){zipBusy=false;zipManual=false;zipPlaces=[];secMore={};yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
   const list=visible();let i=1;while(i<list.length-1&&!list[i].ok())i++;   // first unfinished step
   qi=progressPct()===0?0:i;show("vQuiz");renderQ()}
 async function accept(path,btn){if(!confirmInline(btn))return;
@@ -1783,6 +1808,8 @@ function miniPad(box){const c=box.querySelector("canvas"),ph=box.querySelector("
   box.querySelector(".clr").onclick=()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.restore();ink=false;ph.hidden=false};
   return{ink:()=>ink,img:()=>{const o=document.createElement("canvas");o.width=600;o.height=Math.round(600*c.height/c.width);o.getContext("2d").drawImage(c,0,0,o.width,o.height);return o.toDataURL("image/png")}}}
 const padHtml=(id,ph)=>`<div class="pad sm" id="${id}"><canvas aria-label="${esc(ph)}"></canvas><div class="line"></div><span class="x">×</span><div class="ph">${esc(ph)}</div><button type="button" class="clr">Clear</button></div>`;
+const ENT_TYPES=["LLC","S corporation","C corporation","Sole proprietorship","Partnership","LLP","Professional corporation (PC)","Nonprofit","Other"];
+document.addEventListener("change",e=>{if(e.target&&(e.target.id==="dEntType"||e.target.id==="dEntState")){const h=$("dEntity");if(h)h.value=[$("dEntType").value,$("dEntState").value].filter(Boolean).join(", ")}});
 function renderSignDcsa(){agStage="sign";agSteps();const st=(C&&C.state)||{},pf=AG.prefill||{};
   DS=DS||{operating:pf.operating||"Operating",voidFile:null,second:false,gSelf:true};
   const inp=(id,label,val,o={})=>`<label class="f${o.full?" full":""}">${esc(label)}<input class="inp" id="${id}" value="${esc(val||"")}" ${o.ro?"readonly":""} placeholder="${esc(o.ph||"")}" autocomplete="${o.ac||"off"}">${o.hint?`<small class="hint">${esc(o.hint)}</small>`:""}</label>`;
@@ -1791,7 +1818,10 @@ function renderSignDcsa(){agStage="sign";agSteps();const st=(C&&C.state)||{},pf=
   <div class="signwrap">
     <div class="dsec"><h3>Your business <small>DCSA · Client details</small></h3><div class="fields">
       ${inp("dName","Client name",pf.clientName||AG.company)}${inp("dLegal","Legal business name",pf.legalName||AG.company,{ac:"organization"})}
-      ${inp("dEntity","Entity type and where it was formed",DS.entity||"",{ph:"e.g. LLC, Florida"})}${inp("dAddr","Business address, city, state or province, postal code",DS.address||pf.address,{full:true,ac:"street-address"})}
+      ${(()=>{const parts=String(DS.entity||"").split(/,\s*/),t0=ENT_TYPES.includes(parts[0])?parts[0]:(DS.entity?"Other":""),s0=parts[1]&&[...US_STATES,"Outside the US"].includes(parts[1])?parts[1]:(DS.entity?"":(st.state||""));
+        return `<label class="f">Business type<select class="inp" id="dEntType"><option value="">Choose one</option>${ENT_TYPES.map(x=>`<option${x===t0?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+        <label class="f">State where it was formed<select class="inp" id="dEntState"><option value="">Choose a state</option>${[...US_STATES,"Outside the US"].map(x=>`<option${x===s0?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+        <input type="hidden" id="dEntity" value="${esc([t0,s0].filter(Boolean).join(", "))}">`})()}${inp("dAddr","Business address, city, state or province, postal code",DS.address||pf.address,{full:true,ac:"street-address"})}
       <div class="f full">Operating status<div class="seg" id="dOp"><button type="button" class="opt" data-v="Operating" aria-pressed="${!closed}"><b>Operating</b></button><button type="button" class="opt" data-v="Closed" aria-pressed="${closed}"><b>Closed or closing</b></button></div>
       ${closed?`<small class="hint">A business that is closed or closing also completes the Personal Guarantee in Schedule C, below.</small>`:""}</div></div></div>
     <div class="dsec"><h3>You, the signer <small>Authorized signing officer</small></h3><div class="fields">
@@ -1839,7 +1869,7 @@ function renderSignDcsa(){agStage="sign";agSteps();const st=(C&&C.state)||{},pf=
   $("sgBack").onclick=()=>{keep();agScrolled=true;renderRead();setTimeout(()=>{$("agYes").disabled=false;$("agHint").textContent="Tap Agree when you're ready."},80)};
   $("sgGo").onclick=()=>submitDcsa(pads,keep);tellHeight();scrollUp()}
 async function submitDcsa(pads,keep){keep();const g=id=>($(id)?$(id).value.trim():""),name=g("sgName"),title=g("sgTitle"),closed=DS.operating==="Closed";
-  const bad=!g("dLegal")?"Add the legal business name.":!g("dEntity")?"Add the entity type and where it was formed (for example: LLC, Florida).":!g("dAddr")?"Add the business address.":
+  const bad=!g("dLegal")?"Add the legal business name.":!($("dEntType")||{}).value?"Choose your business type (LLC, corporation…).":!($("dEntState")||{}).value?"Choose the state where the business was formed.":!g("dAddr")?"Add the business address.":
     name.split(/\s+/).length<2?"Type your full legal name (first and last).":!title?"Add your title (for example Owner or CEO).":
     !g("bHolder")||!g("bInst")?"Add the account holder and bank name and address.":g("bRouting").replace(/\D/g,"").length<5?"Check the routing or transit number.":g("bAcct").replace(/\D/g,"").length<4?"Check the account number.":
     !DS.voidFile?"Upload a void cheque or a bank letter.":DS.second&&(!g("b2Name")||!pads.b2.ink())?"Add the second signatory's name and signature.":
