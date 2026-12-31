@@ -746,6 +746,16 @@
 #p1c .rolelist li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 #p1c .rolelist b{color:var(--ink)}
 #p1c #vQuiz .tbtn b.sm{font-size:16px;font-family:var(--f-body);font-weight:700;text-align:center;line-height:1.25}
+#p1c #vQuiz .qsecs{display:flex;gap:6px;margin:-30px 0 30px;flex-wrap:wrap}
+#p1c #vQuiz .qs{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 10px 4px 4px;border-radius:999px;background:transparent}
+#p1c #vQuiz .qs i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--paper);color:var(--muted)}
+#p1c #vQuiz .qs.done i{background:var(--teal);color:#fff}#p1c #vQuiz .qs.now{background:var(--ink);color:#fff}#p1c #vQuiz .qs.now i{background:var(--lime);color:var(--lime-ink)}
+@media (max-width:560px){#p1c #vQuiz .qs:not(.now) em{display:none}#p1c #vQuiz .qs:not(.now){padding:4px}}
+#p1c #vQuiz .secdone{display:flex;align-items:center;gap:12px;margin-bottom:20px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;animation:rise .4s ease}
+#p1c #vQuiz .secdone>span{font-size:26px}#p1c #vQuiz .secdone b{color:var(--lime)}
+#p1c #vQuiz .sysq{position:relative}#p1c #vQuiz .sdots{margin-left:auto;display:flex;gap:5px}
+#p1c #vQuiz .sdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#p1c #vQuiz .sdots i.d{background:var(--teal)}#p1c #vQuiz .sdots i.c{background:var(--lime);box-shadow:0 0 0 3px rgba(196,239,82,.35)}
+#p1c #vQuiz .tipcard{display:flex;gap:10px;align-items:flex-start;background:#fffbea;border:1px solid #f3e3a3;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
 /* ===== Messages ===== */
 #p1c .thread{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px 2px}
 #p1c .bub{max-width:88%;border-radius:16px;padding:10px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
@@ -891,6 +901,7 @@
   <section id="vQuiz" class="narrow" hidden>
     <div class="qhead"><span class="qstep" id="qStep"></span><span class="saved" id="saved"><i></i><span>Saved</span></span></div>
     <div class="bar"><span id="qBar"></span></div>
+    <div class="qsecs" id="qSecs"></div>
     <div class="card"><div id="qBody"></div>
       <div class="err" id="qErr" hidden style="margin-top:16px"></div>
       <div class="qnav" style="margin-top:22px">
@@ -1280,11 +1291,43 @@ const PERSONAL_TYPES=["employee","health","payment","children","biometric","voic
 function tapRow(key,opts,val){return `<div class="tgrid two">${opts.map(o=>`<button type="button" class="tbtn" data-tap="${esc(key)}" data-v="${esc(o)}" aria-pressed="${val===o}"><b class="sm">${esc(o)}</b></button>`).join("")}</div>`}
 function headPick(k){return `<div class="tgrid two">${HEAD_R.map(([l,n])=>`<button type="button" class="tbtn" data-head="${k}" data-n="${n}" data-l="${l}" aria-pressed="${S[k+"R"]===l}"><b>${l}</b>${n?`<small>people</small>`:""}</button>`).join("")}</div>`}
 function multiTap(key,opts,none){const a=S[key]||[];return `<div class="chips big">${opts.map(([v,l])=>`<button type="button" class="chip" data-mt="${esc(key)}" data-v="${esc(v)}" aria-pressed="${a.includes(v)}">${esc(l)}</button>`).join("")}${none?`<button type="button" class="chip" data-mt="${esc(key)}" data-v="__none" aria-pressed="${a.includes("__none")}">${esc(none)}</button>`:""}</div>`}
-function sizeStep(p,i,n){const d=S.sys[p.n]||{},cfg=SIZE_R[p.area]||SIZE_R._;return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div></div>
+function sizeStep(p,i,L,K){const d=S.sys[p.n]||{},cfg=SIZE_R[p.area]||SIZE_R._;return `${sysHd(p,i,L,1,K)}
    <h2>About how many ${cfg.what} are in ${esc(p.n)}?</h2><p class="lede">A rough guess is perfect.</p>
    <div class="tgrid two">${cfg.r.map(([l,v])=>`<button type="button" class="tbtn" data-size="${esc(p.n)}" data-l="${esc(l)}" data-v="${v}" aria-pressed="${d.sizeR===l}"><b class="sm">${esc(l)}</b></button>`).join("")}
    <button type="button" class="tbtn" data-size="${esc(p.n)}" data-l="Not sure" data-v="" aria-pressed="${d.sizeR==="Not sure"}"><b class="sm">Not sure</b></button></div>`}
 const hasCalls=()=>["Phones","Video meetings"].some(k=>(S.where[k]||[]).some(n=>n!==NONE));
+
+/* ---------- per-system mini flow + sections ---------- */
+const WHATS_IN={Email:["Customer conversations","Quotes & proposals","Invoices & receipts","Vendor emails","Internal team email","Attachments & files"],
+ "File storage":["Contracts","Photos & videos","Reports","Spreadsheets","Proposals","Client files","Templates & SOPs"],
+ "Team chat":["Team discussions","Job updates","Customer questions","Files & photos"],Phones:["Call recordings","Voicemails","Text messages","Call logs"],
+ "Video meetings":["Meeting recordings","Transcripts","Chat logs"],"Customer tracking (CRM)":["Contacts","Leads","Deals & pipeline","Notes & activity","Logged emails & calls"],
+ Accounting:["Invoices","Bills & expenses","Payments","Payroll","Financial reports","Customer & vendor lists"],"HR and payroll":["Employee records","Payroll history","Time sheets","Hiring & applicants","Reviews"],
+ "Job or project software":["Jobs & work orders","Estimates","Schedules","Photos & notes","Invoices","Checklists"],"Industry software":["Client records","Case or project files","Notes","Billing","Documents","Reports"],
+ _:["Customer records","Documents","Notes","Reports","Transactions","Messages"]};
+const EXP_HOW=["Built-in export (CSV or Excel)","Download everything at once","Reports I can download","Through an API or our IT person","We'd ask the vendor","Not sure"];
+const OFTEN=["Every day","Every week","Every month","Rarely"];
+const EXPORT_TIP=[[/gmail|google/i,"Google Takeout can download all of your Gmail and Drive at once."],[/outlook|microsoft|exchange|365/i,"Outlook and Microsoft 365 can export a whole mailbox to one file."],
+ [/quickbooks|xero|freshbooks/i,"Most reports have an Export to Excel button."],[/dropbox|box|onedrive|drive|sharepoint/i,"You can download whole folders at once."],
+ [/salesforce|hubspot|zoho|pipedrive|crm/i,"Most CRMs have a Data Export option in Settings."]];
+const SECS=["About you","Your business","Your systems","Your records","Finish"];
+function secOf(id){id=String(id);if(/^(intro|name|company|phone)$/.test(id))return 0;
+  if(/^(industry|services|customers|location|startYear|operating|closedYear|recordsAccess|titles|deskNow|deskPeak|peakYear|ftEmp|ptEmp|contractors|empLoc|revenue)$/.test(id))return 1;
+  if(/^(sec:|toolsMore|sys:|size:|what:|export:|how:|people:|often:)/.test(id))return 2;
+  if(/^(howDay|howRecords|howFiles|whoMade|owns|types|rightsQ|consent|langs)$/.test(id))return 3;return 4}
+let lastSec=null;
+function secTrack(cur){return SECS.map((t,i)=>`<span class="qs${i<cur?" done":i===cur?" now":""}"><i>${i<cur?"✓":i+1}</i><em>${t}</em></span>`).join("")}
+function sysHd(p,i,L,k,K){const n=L.length,prev=i>0&&k===1?L[i-1]:null;
+  return (prev?cheer(esc(prev.n)+" done. "+(n-i===1?"Last one!":(n-i)+" systems to go.")):"")+`<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div><span class="sdots">${Array.from({length:K},(_,j)=>`<i class="${j<k-1?"d":j===k-1?"c":""}"></i>`).join("")}</span></div>`}
+const sysTap=(p,f,opts,cur,labels)=>`<div class="tgrid two">${opts.map((o,j)=>`<button type="button" class="tbtn" data-sf="${f}" data-n="${esc(p.n)}" data-v="${esc(o)}" aria-pressed="${cur===o}"><b class="sm">${esc((labels||[])[j]||o)}</b></button>`).join("")}</div>`;
+function whatStep(p,i,L,K){const d=S.sys[p.n]||{},pk=d.wiPicks||[],o=WHATS_IN[p.area]||WHATS_IN._;return sysHd(p,i,L,3,K)+`<h2>What's in ${esc(p.n)}?</h2><p class="lede">Tap all that apply.</p>
+  <div class="chips big">${o.map(x=>`<button type="button" class="chip" data-wi="${esc(p.n)}" data-v="${esc(x)}" aria-pressed="${pk.includes(x)}">${esc(x)}</button>`).join("")}</div>
+  <label class="f soft"><span>Anything special about it? <span class="optl">(optional)</span></span><input class="inp" data-wnote="${esc(p.n)}" value="${esc(d.wiNote||"")}" placeholder="e.g. Every job since 2012 has photos and notes"></label>`}
+function exportStep(p,i,L,K){const d=S.sys[p.n]||{},tip=(EXPORT_TIP.find(([r])=>r.test(p.n))||[0,"Look for an Export, Download or Reports button. \"Not sure\" is a fine answer."])[1];
+  return sysHd(p,i,L,4,K)+`<h2>Can you export your data from ${esc(p.n)}?</h2><div class="tipcard">💡 <span>${esc(tip)}</span></div>`+sysTap(p,"canExport",MO.exp,d.canExport,["Yes","Partly","No","Not sure"])}
+function howXStep(p,i,L,K){const d=S.sys[p.n]||{};return sysHd(p,i,L,5,K)+`<h2>How would you get the data out of ${esc(p.n)}?</h2>`+`<div class="opts stack">${EXP_HOW.map(o=>`<button type="button" class="opt" data-sf="howExport" data-n="${esc(p.n)}" data-v="${esc(o)}" aria-pressed="${d.howExport===o}"><b>${esc(o)}</b></button>`).join("")}</div>`}
+function peopleStep(p,i,L,K,k){const d=S.sys[p.n]||{};return sysHd(p,i,L,k,K)+`<h2>How many people ${closed()?"used":"use"} ${esc(p.n)}?</h2><div class="tgrid two">${HEAD_R.filter(r=>r[1]).map(([l,n])=>`<button type="button" class="tbtn" data-sf="peopleR" data-num="${n}" data-n="${esc(p.n)}" data-v="${esc(l)}" aria-pressed="${d.peopleR===l}"><b>${l}</b><small>people</small></button>`).join("")}</div>`}
+function oftenStep(p,i,L,K,k){const d=S.sys[p.n]||{};return sysHd(p,i,L,k,K)+`<h2>How often does your team add to ${esc(p.n)}?</h2>`+sysTap(p,"howOften",OFTEN,d.howOften)}
 const STEPS=[
  {id:"intro",render:()=>`<div class="eyebrow">Let's get started</div><h2>Answer a few quick questions and we'll prepare your offer.</h2>
    <ul class="next">
@@ -1346,8 +1389,15 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
    return [...req.map(mk),{id:"toolsMore",render:()=>`<div class="eyebrow">Your systems</div><div class="emo" aria-hidden="true">✨</div><h2>Does your team use any of these too?</h2><p class="lede">Tap any that apply. We'll ask about each one next.</p>
      <div class="ocgrid">${optCats().map(c=>`<button type="button" class="oc" data-xcat="${esc(c.key)}" aria-pressed="${extraOn().includes(c)}"><span class="e">${CAT_EMO[c.key]||"🧩"}</span><span class="t"><b>${esc(c.label)}</b><small>${esc(c.q)}</small></span></button>`).join("")}</div>`,ok:()=>"",skippable:true},...ex.map((c,j)=>mk(c,req.length+j))]},
    ok:()=>{const open=CATALOG.filter(c=>c.req&&!(S.where[c.key]||[]).length).map(c=>c.label);return open.length?"Finish: "+open.join(", "):""}},
- {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.flatMap((p,i)=>[{id:"sys:"+p.n,render:()=>sysStep(p,i,L.length),
-   ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}},{id:"size:"+p.n,render:()=>sizeStep(p,i,L.length),ok:()=>(S.sys[p.n]||{}).sizeR?"":"Tap a range, or Not sure.",skippable:true}])},
+ {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.flatMap((p,i)=>{const d=S.sys[p.n]||{},hx=d.canExport==="Yes"||d.canExport==="Partly",cl=closed(),K=5+(hx?1:0)+(cl?0:1);let k=5+(hx?1:0);
+     const a=[{id:"sys:"+p.n,render:()=>sysStep(p,i,L,K),ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}},
+      {id:"size:"+p.n,render:()=>sizeStep(p,i,L,K),ok:()=>(S.sys[p.n]||{}).sizeR?"":"Tap a range, or Not sure.",skippable:true},
+      {id:"what:"+p.n,render:()=>whatStep(p,i,L,K),ok:()=>"",skippable:true},
+      {id:"export:"+p.n,render:()=>exportStep(p,i,L,K),ok:()=>(S.sys[p.n]||{}).canExport?"":"Tap one. \"Not sure\" is fine.",skippable:true}];
+     if(hx)a.push({id:"how:"+p.n,render:()=>howXStep(p,i,L,K),ok:()=>"",skippable:true});
+     const kp=k;a.push({id:"people:"+p.n,render:()=>peopleStep(p,i,L,K,kp),ok:()=>"",skippable:true});
+     if(!cl){const ko=kp+1;a.push({id:"often:"+p.n,render:()=>oftenStep(p,i,L,K,ko),ok:()=>"",skippable:true})}
+     return a})},
    ok:()=>{const m=dated().filter(p=>{const d=S.sys[p.n]||{};return !d.since||!d.access});return m.length?"Add details for "+m[0].n+".":""}},
  {id:"howDay",render:()=>howStep("howDay","How does a typical job go?","e.g. A customer calls, we quote by email, schedule the crew, finish the work and send the invoice."),ok:()=>"",skippable:true},
  {id:"howRecords",render:()=>howStep("howRecords","What records does your team create along the way?","e.g. Quotes, emails with customers, project photos, invoices, support tickets, call recordings."),ok:()=>"",skippable:true},
@@ -1357,6 +1407,7 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
  {id:"types",render:()=>`<div class="eyebrow">Your records</div><h2>Could your records include any of these?</h2><p class="lede">Tap any that might apply. Sensitive details are removed before anything is shared.</p>${multiTap("infoTypes",MTYPES,"None of these")}`,ok:()=>(S.infoTypes||[]).length?"":"Tap any that apply, or \"None of these\"."},
  {id:"rightsQ",render:()=>`<div class="eyebrow">Your records</div><h2>Do any of these apply?</h2>${multiTap("rightsFlags",[["shared","Records were shared or licensed before"],["exclusivity","There's an exclusive deal or license on them"],["limits","There are known limits on how they can be used"]],"None of these")}`,ok:()=>(S.rightsFlags||[]).length?"":"Tap any that apply, or \"None of these\"."},
  {id:"consent",skip:()=>!hasCalls(),render:()=>`<div class="eyebrow">Your records</div><h2>Do callers know their calls may be recorded?</h2><div class="opts stack">${MO.consent.map(o=>`<button type="button" class="opt" data-pick="callConsent" data-v="${esc(o)}" aria-pressed="${S.callConsent===o}"><b>${esc(o==="Consent obtained"?"Yes, we tell them or get consent":o==="No consent"?"No":o)}</b></button>`).join("")}</div>`,ok:()=>S.callConsent?"":"Choose one.",auto:true},
+ {id:"langs",render:()=>{if(!S.langs)S.langs=["English"];return `<div class="eyebrow">Your records</div><h2>What languages are your records in?</h2><p class="lede">Tap all that apply.</p>${multiTap("langs",MO.langs.map(x=>[x,x]))}`},ok:()=>(S.langs||[]).length?"":"Tap at least one."},
  {id:"ready",render:()=>`<div class="eyebrow">Almost done</div><h2>How ready are you to talk about licensing?</h2><div class="opts stack">${MO.ready.map(o=>`<button type="button" class="opt" data-pick="readiness" data-v="${esc(o)}" aria-pressed="${S.readiness===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.readiness?"":"Choose one.",auto:true},
  {id:"heard",render:()=>`<div class="eyebrow">Almost done</div><h2>How did you hear about us?</h2><div class="opts stack">${HEARD.map(h=>`<button type="button" class="opt" data-pick="heard" data-v="${esc(h)}" aria-pressed="${S.heard===h}"><b>${esc(h)}</b></button>`).join("")}</div>`,
    ok:()=>"",auto:true,skippable:true},
@@ -1376,7 +1427,7 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
 function yearErr(v,what){v=String(v||"").trim();if(!v)return "Add "+what+".";if(!/^\d{4}$/.test(v)||+v<1900||+v>THIS_YEAR)return "Enter a 4-digit year, like 2012.";return ""}
 function stepper(k){return `<div class="stepper"><button type="button" class="stp" data-stp="${k}" data-d="-1" aria-label="Fewer">−</button><input class="inp big num" data-t="${k}" type="text" inputmode="numeric" placeholder="0" aria-label="Number of people"><button type="button" class="stp" data-stp="${k}" data-d="1" aria-label="More">+</button></div>`}
 function howStep(k,q,ph){if(!S[k+"Picks"]){S[k+"Picks"]=[];if(S[k]&&!S[k+"Note"])S[k+"Note"]=S[k]}return `<div class="eyebrow">How your business works</div><h2>${q}</h2><p class="lede">${k==="howDay"?"Tap the steps in order.":"Tap all that apply."}</p>`+multiPick(k)}
-function sysStep(p,i,n){const d=S.sys[p.n]||{},uses=(d.use||"").split(", ").filter(Boolean),opts=USE_OPTS[p.area]||DEF_USE;return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div></div>
+function sysStep(p,i,L,K){const d=S.sys[p.n]||{},uses=(d.use||"").split(", ").filter(Boolean),opts=USE_OPTS[p.area]||DEF_USE;return `${sysHd(p,i,L,2,K)}
    <h2>Since when have you used ${esc(p.n)}?</h2>
    ${yearPick("sys|"+p.n)}<button type="button" class="chip nsure${d.since==="Not sure"?" on":""}" data-sys-ns="${esc(p.n)}" aria-pressed="${d.since==="Not sure"}">Not sure</button>
    <div class="qblock"><b>Can someone still log in and see the old records?</b><div class="tgrid two">${["Yes","No"].map(v=>`<button type="button" class="tbtn" data-sys-acc="${esc(p.n)}" data-v="${v}" aria-pressed="${d.access===v}"><b>${v}</b></button>`).join("")}</div></div>
@@ -1391,7 +1442,8 @@ function renderQ(){const list=visible();qi=Math.max(0,Math.min(qi,list.length-1)
   $("qBack").style.visibility=qi?"visible":"hidden";
   $("qNext").innerHTML=(st.next||"Continue")+' <span class="arr">→</span>';
   const pct=Math.round(qi/(list.length-1)*100);$("qBar").style.width=pct+"%";
-  const left=Math.max(1,Math.ceil((list.length-1-qi)*0.18));$("qStep").textContent=st.id==="review"?"Last step":st.id==="intro"?"About 6 minutes":`About ${left} min left`;
+  const left=Math.max(1,Math.ceil((list.length-1-qi)*0.12));{const sc=secOf(st.id);$("qSecs").innerHTML=secTrack(sc);
+    if(lastSec!=null&&sc>lastSec&&sc<4){setTimeout(()=>{const b=$("qBody");if(b&&!b.querySelector(".secdone"))b.insertAdjacentHTML("afterbegin",`<div class="secdone"><span>🎉</span><div><b>${SECS[sc-1]} done!</b> Next: ${SECS[sc].toLowerCase()}.</div></div>`)},0)}lastSec=sc}$("qStep").textContent=st.id==="review"?"Last step":st.id==="intro"?"About 6 minutes":`About ${left} min left`;
   $("qSkip").hidden=!st.skippable;
   const f=$("qBody").querySelector("input:not([type=checkbox]),textarea");if(f&&matchMedia("(min-width:700px)").matches)setTimeout(()=>f.focus({preventScroll:true}),60);
   tellHeight()}
@@ -1458,6 +1510,14 @@ $("qBody").addEventListener("click",e=>{const T=e.target,stop=()=>{e.stopPropaga
   const sz=T.closest("[data-size]");if(sz){stop();const n=sz.dataset.size,d=S.sys[n]=S.sys[n]||{};d.sizeR=sz.dataset.l;d.sizeV=sz.dataset.v;changed();sz.parentElement.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",x===sz));adv();return}
   const mt=T.closest("[data-mt]");if(mt){stop();const k=mt.dataset.mt,v=mt.dataset.v;let a=(S[k]||[]).slice();if(v==="__none")a=a.includes("__none")?[]:["__none"];else{a=a.filter(x=>x!=="__none");const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}S[k]=a;changed();keep();if(v==="__none"&&a.length)adv();return}
 },true);
+
+$("qBody").addEventListener("click",e=>{const T=e.target,stop=()=>{e.stopPropagation();e.preventDefault()},keep=()=>{const y=window.scrollY;renderQ();window.scrollTo(0,y)};
+  const sf=T.closest("[data-sf]");if(sf){stop();const n=sf.dataset.n,d=S.sys[n]=S.sys[n]||{};d[sf.dataset.sf]=sf.dataset.v;if(sf.dataset.num)d.people=sf.dataset.num;changed();
+    sf.parentElement.querySelectorAll("[data-sf]").forEach(x=>x.setAttribute("aria-pressed",x===sf));err("qErr");setTimeout(()=>nextQ(),260);return}
+  const wi=T.closest("[data-wi]");if(wi){stop();const n=wi.dataset.wi,d=S.sys[n]=S.sys[n]||{},a=d.wiPicks=d.wiPicks||[],j=a.indexOf(wi.dataset.v);j<0?a.push(wi.dataset.v):a.splice(j,1);
+    d.whatsIn=[a.join(", "),String(d.wiNote||"").trim()].filter(Boolean).join(". ");wi.setAttribute("aria-pressed",j<0);changed();return}
+},true);
+$("qBody").addEventListener("input",e=>{const t=e.target;if(!t.matches("[data-wnote]"))return;const n=t.dataset.wnote,d=S.sys[n]=S.sys[n]||{};d.wiNote=t.value;d.whatsIn=[(d.wiPicks||[]).join(", "),t.value.trim()].filter(Boolean).join(". ");changed()});
 $("qBody").addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("lg")){const b=t.closest("[data-tile]");t.outerHTML=mono(b?b.dataset.tile:"?")}},true);
 $("qBody").addEventListener("input",e=>{const t=e.target;
   if(t.matches("[data-sys-since]")){const n=t.dataset.sysSince;t.value=t.value.replace(/\D/g,"").slice(0,4);S.sys[n]=S.sys[n]||{};S.sys[n].since=t.value;const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.setAttribute("aria-pressed","false");ns.classList.remove("on")}changed();return}
@@ -1507,7 +1567,7 @@ const MSTEPS=[["company","Company"],["team","Team & Operations"],["sources","Dat
 let M=null,mi=0,mSaveT=null;
 function mPrefill(){const st=C.state||{},full=[st.firstName,st.lastName].filter(Boolean).join(" ")||C.name||"",sys=[];
   Object.keys(st.where||{}).forEach(k=>(st.where[k]||[]).forEach(n=>{if(n===NONE||sys.some(x=>x.name===n))return;const d=(st.sys||{})[n]||{};
-    const cfg=SIZE_R[k]||SIZE_R._;sys.push({name:n,category:SEC2CAT[k]||"Other",size:d.sizeV||"",unit:d.sizeV?cfg.unit:"",certainty:d.sizeV?"Rough guess":"",growing:d.access==="Yes"&&st.operating!=="No"?"Yes":(st.operating==="No"?"No":""),useFor:d.use||"",earliest:d.since&&d.since!=="Not sure"?d.since:"",latest:d.access==="Yes"&&st.operating!=="No"?"Current":"",sizeNotes:[d.sizeR&&d.sizeR!=="Not sure"?"About "+d.sizeR.toLowerCase()+" "+cfg.what:"",d.access==="No"?"No current access":""].filter(Boolean).join(". ")})}));
+    const cfg=SIZE_R[k]||SIZE_R._;sys.push({name:n,category:SEC2CAT[k]||"Other",whatsIn:d.whatsIn||"",canExport:d.canExport||"",howExport:d.howExport&&d.howExport!=="Not sure"?d.howExport:"",people:d.people||"",howOften:st.operating==="No"?"Not anymore":(d.howOften||""),languages:(st.langs||["English"]).join(", "),geography:st.empLoc==="Some outside the US"?"United States and other countries":(st.empLoc==="Several states"?"Several US states":[st.city,st.state].filter(Boolean).join(", ")),size:d.sizeV||"",unit:d.sizeV?cfg.unit:"",certainty:d.sizeV?"Rough guess":"",growing:d.access==="Yes"&&st.operating!=="No"?"Yes":(st.operating==="No"?"No":""),useFor:d.use||"",earliest:d.since&&d.since!=="Not sure"?d.since:"",latest:d.access==="Yes"&&st.operating!=="No"?"Current":"",sizeNotes:[d.sizeR&&d.sizeR!=="Not sure"?"About "+d.sizeR.toLowerCase()+" "+cfg.what:"",d.access==="No"?"No current access":""].filter(Boolean).join(". ")})}));
   const sv=(st.services||[]).filter(x=>x!=="__none"),cu=st.customers||[],has=k=>(st.infoTypes||[]).includes(k),noneT=(st.infoTypes||[]).includes("__none"),rf=st.rightsFlags||[],noneR=rf.includes("__none");
   const types={};MTYPES.forEach(([k])=>{if(has(k))types[k]="Yes";else if(noneT)types[k]="No"});
   const rights={};["shared","exclusivity","limits"].forEach(k=>{if(rf.includes(k))rights[k]="Yes";else if(noneR)rights[k]="No"});
@@ -1516,7 +1576,7 @@ function mPrefill(){const st=C.state||{},full=[st.firstName,st.lastName].filter(
   return {legalName:C.company||st.company||"",operatingName:"",website:st.website||"",industry:st.industry||"",niche:sv.length?sv.slice(0,3).join(", "):"",description:desc,hqCity:st.city||"",country:"United States",region:st.state||"",regions:"",
     yearFounded:st.startYear||"",operatingStatus:st.operating==="No"?"Closed or closing":"Operating",revenue:st.revenue||"",otherCompanies:"",ftEmployees:st.operating==="No"?"":(st.ftEmp||""),ptEmployees:st.operating==="No"?"":(st.ptEmp||""),peakEmployees:st.peakEmp||"",
     deskToday:st.operating==="No"?"":(st.deskNowR||st.deskNow||""),deskPeak:st.deskPeakR||st.deskPeak||"",contractorsToday:st.operating==="No"?"":(st.contractors||""),contractorsPeak:st.operating==="No"?(st.contractors||""):"",peakWhen:st.peakYear||"",employeeLocations:st.empLoc==="All in one location"?[st.city,st.state].filter(Boolean).join(", "):(st.empLoc==="A few locations in one state"?"Several locations in "+(st.state||"one state"):(st.empLoc||"")),approverName:full,approverTitle:st.title||"",
-    yourName:full,yourEmail:C.email||"",yourRole:st.title||"",proofHeadcount:null,howLong:st.startYear?st.startYear+"–"+(st.operating==="No"?(st.closedYear||""):"present"):"",teamSize:st.operating==="No"?(st.deskPeakR||st.deskPeak||""):(st.deskNowR||st.deskNow||""),languages:["English"],
+    yourName:full,yourEmail:C.email||"",yourRole:st.title||"",proofHeadcount:null,howLong:st.startYear?st.startYear+"–"+(st.operating==="No"?(st.closedYear||""):"present"):"",teamSize:st.operating==="No"?(st.deskPeakR||st.deskPeak||""):(st.deskNowR||st.deskNow||""),languages:(st.langs||["English"]).slice(),
     typicalDay:st.howDay||"",activities:st.howRecords||"",files:st.howFiles||"",systems:sys,yearsOfData:st.startYear?String(Math.max(0,(st.operating==="No"&&st.closedYear?+st.closedYear:THIS_YEAR)-(+st.startYear))):"",totalVolume:"",totalUnit:"",
     recordsStart:st.startYear||"",recordsEnd:st.operating==="No"?(st.closedYear||""):"Current",proofLife:null,readiness:st.readiness||"",ownsRights:st.ownsRights||"",types,rights,restrictions:rf.includes("limits")?"Yes, details to follow":"",priorLicenses:rf.includes("shared")||rf.includes("exclusivity")?"Yes, details to follow":(noneR?"None":""),whoCreated:st.whoMade||"",anythingElse:""}}
 const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
@@ -1553,7 +1613,7 @@ function renderM(){const [id,title]=MSTEPS[mi],m=M;let h="";
     ${fld("contractorsPeak","Contractors at peak",{num:true})}${fld("peakWhen","When was the peak?",{ph:"Roughly when, and why"})}${fld("employeeLocations","Employee locations",{ph:"Countries or states, and headcount in each"})}
     ${fld("approverName","Who can approve a data license?")}${fld("approverTitle","Approver's title")}${fld("yourName","Your name")}
     ${fld("yourEmail","Your work email")}${fld("yourRole","Your role")}<span></span>
-    ${upl("proofHeadcount","Proof of headcount","headcount","","A document that supports your peak employee count, such as a payroll summary.")}</div>`;
+    ${upl("proofHeadcount","Proof of headcount","headcount","",(()=>{const hr=(((C.state||{}).where||{})["HR and payroll"]||[]).filter(x=>x!==NONE)[0];return "Download an employee list or headcount report from your HR or payroll company"+(hr?" ("+hr+")":", like Gusto, ADP or QuickBooks Payroll")+". You can black out names, pay and other personal details, but keep each person's job title and work location visible. It should support your peak employee count."})())}</div>`;
   if(id==="team")h=head("Team & Operations","Describe your everyday operations in your own words. Rough answers are welcome.")+`<div class="mg">
     ${fld("howLong","How long have you operated?",{hint:"An estimate is fine"})}${fld("teamSize","Team size",{hint:"A range is fine"})}
     <div class="f">Languages you work in<div class="chips">${MO.langs.map(l=>`<button type="button" class="chip" data-lang="${l}" aria-pressed="${(m.languages||[]).includes(l)}">${l}</button>`).join("")}</div></div>
@@ -1582,7 +1642,7 @@ function renderM(){const [id,title]=MSTEPS[mi],m=M;let h="";
     ${fld(`systems.${i}.growing`,"Still growing?",{type:"select",opts:MO.yns})}${fld(`systems.${i}.howOften`,"How often is it added to?",{ph:"e.g. daily"})}<span></span>
     ${fld(`systems.${i}.sizeNotes`,"Notes about this size",{full:true,ph:"e.g. Mostly scanned PDFs, plus about 2,000 emails a month",hint:"Optional"})}
     ${fld(`systems.${i}.certainty`,"How certain are you?",{type:"select",opts:MO.certain})}${fld(`systems.${i}.elsewhere`,"Is this data also in another system?",{type:"select",opts:MO.yns})}<span></span>
-    ${upl(`systems.${i}.proof`,"Proof of life","lifeSys",x.name,"Optional. A sample or export from "+x.name+".")}</div></div>`).join("");
+    ${upl(`systems.${i}.proof`,"Proof of life","lifeSys",x.name,"Optional. A screenshot from "+x.name+" that shows how much is there, like a record count, inbox total or folder size.")}</div></div>`).join("");
   if(id==="usage")h=head("Usage Questions",'Share what you know about privacy, rights and restrictions. "I\'m not sure" is okay.')+
     `<div class="note"><span class="ico">i</span><span>Choose Yes, No or "I'm not sure". This is an initial description, not a legal review. Don't enter credentials, account numbers or raw records.</span></div>
     <div class="mg">${fld("readiness","How ready are you to talk about licensing?",{type:"select",opts:MO.ready})}${fld("ownsRights","Does the company own this data and hold the rights to license it?",{type:"select",opts:MO.yns,hint:'"I\'m not sure" is a normal answer.'})}</div>
@@ -1745,7 +1805,7 @@ async function switchBiz(id){if(id===C.id)return;try{const r=await run("resume",
 async function addBiz(){const b=$("addBiz");busy(b,true,"Adding…");
   try{const r=await run("addBusiness",K());C=r.client;S=Object.assign(blank(),C.state||{});fixS();toast("New business added. Tell us about it: about 6 minutes.");startQuiz()}
   catch(e){toast(e.message);busy(b,false)}}
-function startQuiz(){zipBusy=false;zipManual=false;zipPlaces=[];secMore={};yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
+function startQuiz(){lastSec=null;zipBusy=false;zipManual=false;zipPlaces=[];secMore={};yDec={};deskExact={};titleOther=false;S=Object.assign(blank(),C.state||{});fixS();try{const d=JSON.parse(localStorage.getItem(DRAFT())||"null");if(d&&JSON.stringify(d).length>JSON.stringify(S).length)S=Object.assign(blank(),d);fixS()}catch(e){}
   const list=visible();let i=1;while(i<list.length-1&&!list[i].ok())i++;   // first unfinished step
   qi=progressPct()===0?0:i;show("vQuiz");renderQ()}
 async function accept(path,btn){if(!confirmInline(btn))return;
