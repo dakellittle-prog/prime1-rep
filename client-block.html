@@ -745,6 +745,7 @@
 #p1c .rolelist li{position:relative;padding-left:30px;font-size:15px;line-height:1.5;color:var(--fg)}
 #p1c .rolelist li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 #p1c .rolelist b{color:var(--ink)}
+#p1c #vQuiz .tbtn b.sm{font-size:16px;font-family:var(--f-body);font-weight:700;text-align:center;line-height:1.25}
 /* ===== Messages ===== */
 #p1c .thread{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:4px 2px}
 #p1c .bub{max-width:88%;border-radius:16px;padding:10px 12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
@@ -1248,6 +1249,42 @@ function zipLookup(z){zipBusy=true;zipPlaces=[];const out=$("zipOut");if(out)out
   fetch("https://api.zippopotam.us/us/"+z).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const pl=(d.places||[]).map(p=>p["place name"]);if(!pl.length)throw 0;
     zipBusy=false;zipManual=false;zipPlaces=[...new Set(pl)];S.city=zipPlaces[0];S.state=d.places[0].state;changed();err("qErr")})
   .catch(()=>{zipBusy=false;zipManual=true;S.city="";changed()}).finally(()=>{const o=$("zipOut");if(o&&S.zip===z)o.innerHTML=zipOut()})}
+
+/* ---------- more tap questions (feed the Manifest) ---------- */
+const SERVICES={"Home services":["HVAC","Plumbing","Electrical","Roofing","Landscaping","Pest control","Cleaning","Pools","Solar install","Handyman"],
+ "Construction":["General contracting","Remodeling","New homes","Commercial building","Concrete","Framing","Drywall & paint","Excavation","Specialty trades"],
+ "Legal":["Personal injury","Family law","Criminal defense","Estate planning","Business law","Real estate law","Immigration","Employment law","Litigation"],
+ "Accounting & finance":["Tax preparation","Bookkeeping","Audit","Payroll","CFO services","Financial planning","Wealth management","Lending"],
+ "Insurance":["Auto","Home","Life","Health","Commercial","Claims handling","Benefits"],
+ "Healthcare":["Primary care","Dental","Physical therapy","Mental health","Chiropractic","Home health","Specialty clinic","Pharmacy","Medical billing"],
+ "Logistics & trucking":["Freight hauling","Brokerage","Dispatch","Last-mile delivery","Warehousing","Moving"],
+ "Auto":["Dealership","Repair","Body shop","Parts","Detailing","Towing","Rentals"],
+ "Real estate":["Residential sales","Commercial sales","Property management","Leasing","Appraisal","Title & escrow","Investing"],
+ "Retail & e-commerce":["Physical store","Online store","Wholesale","Marketplace seller","Subscriptions"],
+ "Professional services":["Marketing agency","Consulting","IT services","Staffing","Design","Architecture","Training"],
+ "Security":["Guards & patrol","Alarm monitoring","Cameras & access control","Investigations","Event security"],
+ "Energy":["Oil & gas","Solar","Utilities","Electrical contracting","Energy efficiency","Fuel distribution"],
+ "Engineering":["Civil","Structural","Mechanical","Electrical","Environmental","Surveying","Design & drafting"],
+ "Other":["Services to businesses","Services to consumers","Products","Software","Nonprofit work"]};
+const CUSTOMERS=["Homeowners","Consumers","Small businesses","Large companies","Government","Healthcare providers","Nonprofits","Other businesses like ours"];
+const HEAD_R=[["None",0],["1–4",3],["5–9",7],["10–19",15],["20–49",30],["50–99",75],["100–249",150],["250+",250]];
+const LOC_OPTS=["All in one location","A few locations in one state","Several states","Mostly remote","Some outside the US"];
+const SIZE_R={Email:{unit:"Records",what:"emails",r:[["Under 10,000",5000],["10,000–100,000",50000],["100,000–1 million",500000],["Over 1 million",2000000]]},
+ "File storage":{unit:"GB",what:"files",r:[["Under 10 GB",5],["10–100 GB",50],["100 GB–1 TB",500],["Over 1 TB",2000]]},
+ "Docs, AI & design":{unit:"GB",what:"files",r:[["Under 10 GB",5],["10–100 GB",50],["100 GB–1 TB",500],["Over 1 TB",2000]]},
+ Phones:{unit:"Hours of audio or video",what:"calls and recordings",r:[["Under 100 hours",50],["100–1,000 hours",500],["1,000–10,000 hours",5000],["Over 10,000 hours",20000]]},
+ "Video meetings":{unit:"Hours of audio or video",what:"recordings",r:[["Under 100 hours",50],["100–1,000 hours",500],["1,000–10,000 hours",5000],["Over 10,000 hours",20000]]},
+ "Team chat":{unit:"Records",what:"messages",r:[["Under 50,000",25000],["50,000–500,000",250000],["500,000–5 million",2500000],["Over 5 million",8000000]]},
+ _:{unit:"Records",what:"records",r:[["Under 1,000",500],["1,000–10,000",5000],["10,000–100,000",50000],["Over 100,000",250000]]}};
+const PERSONAL_TYPES=["employee","health","payment","children","biometric","voice"];
+function tapRow(key,opts,val){return `<div class="tgrid two">${opts.map(o=>`<button type="button" class="tbtn" data-tap="${esc(key)}" data-v="${esc(o)}" aria-pressed="${val===o}"><b class="sm">${esc(o)}</b></button>`).join("")}</div>`}
+function headPick(k){return `<div class="tgrid two">${HEAD_R.map(([l,n])=>`<button type="button" class="tbtn" data-head="${k}" data-n="${n}" data-l="${l}" aria-pressed="${S[k+"R"]===l}"><b>${l}</b>${n?`<small>people</small>`:""}</button>`).join("")}</div>`}
+function multiTap(key,opts,none){const a=S[key]||[];return `<div class="chips big">${opts.map(([v,l])=>`<button type="button" class="chip" data-mt="${esc(key)}" data-v="${esc(v)}" aria-pressed="${a.includes(v)}">${esc(l)}</button>`).join("")}${none?`<button type="button" class="chip" data-mt="${esc(key)}" data-v="__none" aria-pressed="${a.includes("__none")}">${esc(none)}</button>`:""}</div>`}
+function sizeStep(p,i,n){const d=S.sys[p.n]||{},cfg=SIZE_R[p.area]||SIZE_R._;return `<div class="eyebrow">Your systems · ${i+1} of ${n}</div><div class="sysq">${logo(p.n)}<div><b>${esc(p.n)}</b><span>${esc(labelOf(p.area))}</span></div></div>
+   <h2>About how many ${cfg.what} are in ${esc(p.n)}?</h2><p class="lede">A rough guess is perfect.</p>
+   <div class="tgrid two">${cfg.r.map(([l,v])=>`<button type="button" class="tbtn" data-size="${esc(p.n)}" data-l="${esc(l)}" data-v="${v}" aria-pressed="${d.sizeR===l}"><b class="sm">${esc(l)}</b></button>`).join("")}
+   <button type="button" class="tbtn" data-size="${esc(p.n)}" data-l="Not sure" data-v="" aria-pressed="${d.sizeR==="Not sure"}"><b class="sm">Not sure</b></button></div>`}
+const hasCalls=()=>["Phones","Video meetings"].some(k=>(S.where[k]||[]).some(n=>n!==NONE));
 const STEPS=[
  {id:"intro",render:()=>`<div class="eyebrow">Let's get started</div><h2>Answer a few quick questions and we'll prepare your offer.</h2>
    <ul class="next">
@@ -1266,6 +1303,9 @@ const STEPS=[
    <label class="f soft"><span>Website <span class="optl">(optional)</span></span><input class="inp" data-t="website" placeholder="yourcompany.com" inputmode="url"></label>`,
    ok:()=>S.company.trim()?"":"Add your company name."},
  {id:"industry",render:()=>{if(!S.industry){try{const v=localStorage.getItem("p1_ind");if(v&&INDUSTRIES.some(x=>x[0]===v))S.industry=v}catch(e){}}return `<div class="eyebrow">Your industry</div><h2>What kind of business is ${esc(S.company||"it")}?</h2><div class="tgrid ind">${INDUSTRIES.map(([v,sub])=>`<button type="button" class="opt itile" data-k="industry" data-v="${esc(v)}" aria-pressed="${S.industry===v}">${IC(IND_IC[v]||IND_IC.Other)}<b>${esc({"Accounting & finance":"Accounting","Logistics & trucking":"Logistics","Professional services":"Professional","Retail & e-commerce":"Retail","Other":"Something else"}[v]||v)}</b><small>${esc(sub||"")}</small></button>`).join("")}</div>`},ok:()=>S.industry?"":"Pick the closest one.",auto:true},
+ {id:"services",render:()=>`<div class="eyebrow">What you do</div><h2>What does ${esc(S.company||"your business")} do?</h2><p class="lede">Tap all that apply.</p>${multiTap("services",(SERVICES[S.industry]||SERVICES.Other).map(x=>[x,x]))}
+   <label class="f soft"><span>Anything to add? <span class="optl">(optional)</span></span><input class="inp" data-t="servicesNote" placeholder="e.g. We focus on commercial HVAC"></label>`,ok:()=>(S.services||[]).length||String(S.servicesNote||"").trim()?"":"Tap at least one."},
+ {id:"customers",render:()=>`<div class="eyebrow">What you do</div><h2>Who are your customers?</h2><p class="lede">Tap all that apply.</p>${multiTap("customers",CUSTOMERS.map(x=>[x,x]))}`,ok:()=>(S.customers||[]).length?"":"Tap at least one."},
  {id:"location",render:()=>`<div class="eyebrow">Location</div>${cheer(QUAL_ANY.includes(S.industry)?"Good news: "+esc(S.industry.toLowerCase())+" businesses can qualify at any size.":"")}<h2>What's the ZIP code for ${esc(S.company||"your business")}?</h2>
    <input class="inp big zipin" data-zip="1" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="ZIP code" aria-label="ZIP code" value="${esc(S.zip||"")}">
    <div id="zipOut">${zipOut()}</div>`,
@@ -1296,27 +1336,40 @@ ${yearPick("startYear")}`,ok:()=>yearErr(S.startYear,"the year you started"),aut
  {id:"deskPeak",render:()=>`<div class="eyebrow">Your desk team</div><h2>${closed()?"At its busiest, how many people worked at a desk?":"What's the most desk staff you've ever had?"}</h2>${deskPick("deskPeak")}`,
    ok:()=>S.deskPeak===""||S.deskPeak==null?"Tap a range (a best guess is fine).":!closed()&&+S.deskPeak<+S.deskNow?"Your most ever should be at least as many as today.":""},
  {id:"peakYear",skip:()=>!S.deskPeak||(!closed()&&!!S.deskPeakR&&S.deskPeakR===S.deskNowR),render:()=>`<div class="eyebrow">Your desk team</div><h2>Around what year was your team biggest?</h2>${yearPick("peakYear",S.startYear)}`,ok:()=>S.peakYear?yearErr(S.peakYear,"the year"):"",autoYear:true,skippable:true},
+ {id:"ftEmp",render:()=>`<div class="eyebrow">Your company</div><h2>${closed()?"At its biggest, how many employees did "+esc(S.company||"it")+" have?":"How many full-time employees do you have?"}</h2><p class="lede">${closed()?"Everyone, not just desk staff.":"Everyone, not just desk staff."}</p>${headPick(closed()?"peakEmp":"ftEmp")}`,ok:()=>(closed()?S.peakEmpR:S.ftEmpR)?"":"Tap a range."},
+ {id:"ptEmp",skip:()=>closed(),render:()=>`<div class="eyebrow">Your company</div><h2>How many part-time employees?</h2>${headPick("ptEmp")}`,ok:()=>S.ptEmpR?"":"Tap a range."},
+ {id:"contractors",render:()=>`<div class="eyebrow">Your company</div><h2>${closed()?"At its peak, how many contractors or 1099 workers did you use?":"How many contractors or 1099 workers do you use?"}</h2>${headPick("contractors")}`,ok:()=>S.contractorsR?"":"Tap a range."},
+ {id:"empLoc",render:()=>`<div class="eyebrow">Your company</div><h2>Where ${closed()?"did":"does"} your team work?</h2><div class="opts stack">${LOC_OPTS.map(o=>`<button type="button" class="opt" data-pick="empLoc" data-v="${esc(o)}" aria-pressed="${S.empLoc===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.empLoc?"":"Choose one.",auto:true},
+ {id:"revenue",render:()=>`<div class="eyebrow">Your company</div><h2>About how much revenue ${closed()?"did "+esc(S.company||"the company")+" bring in a year at its peak":"does "+esc(S.company||"the company")+" bring in a year"}?</h2><p class="lede">Ranges only. This stays private and helps size your offer.</p><div class="opts stack">${MO.revenue.map(o=>`<button type="button" class="opt" data-pick="revenue" data-v="${esc(o)}" aria-pressed="${S.revenue===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.revenue?"":"Choose one.",auto:true},
  {id:"tools",expand:()=>{const req=CATALOG.filter(c=>c.req),ex=extraOn(),n=req.length+ex.length;
    const mk=(c,i)=>({id:"sec:"+c.key,render:()=>secStep(c,i,n),ok:()=>c.req&&!(S.where[c.key]||[]).length?"Tap what you use, or \"We don't use one\".":"",skippable:!c.req});
    return [...req.map(mk),{id:"toolsMore",render:()=>`<div class="eyebrow">Your systems</div><div class="emo" aria-hidden="true">✨</div><h2>Does your team use any of these too?</h2><p class="lede">Tap any that apply. We'll ask about each one next.</p>
      <div class="ocgrid">${optCats().map(c=>`<button type="button" class="oc" data-xcat="${esc(c.key)}" aria-pressed="${extraOn().includes(c)}"><span class="e">${CAT_EMO[c.key]||"🧩"}</span><span class="t"><b>${esc(c.label)}</b><small>${esc(c.q)}</small></span></button>`).join("")}</div>`,ok:()=>"",skippable:true},...ex.map((c,j)=>mk(c,req.length+j))]},
    ok:()=>{const open=CATALOG.filter(c=>c.req&&!(S.where[c.key]||[]).length).map(c=>c.label);return open.length?"Finish: "+open.join(", "):""}},
- {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.map((p,i)=>({id:"sys:"+p.n,render:()=>sysStep(p,i,L.length),
-   ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}}))},
+ {id:"yearsSys",skip:()=>!dated().length,expand:()=>{const L=dated();return L.flatMap((p,i)=>[{id:"sys:"+p.n,render:()=>sysStep(p,i,L.length),
+   ok:()=>{const d=S.sys[p.n]||{};return !d.since?"Tap a year, or Not sure.":d.since!=="Not sure"&&yearErr(d.since,"the year")?yearErr(d.since,"the year"):!d.access?"Tell us if you still have access.":""}},{id:"size:"+p.n,render:()=>sizeStep(p,i,L.length),ok:()=>(S.sys[p.n]||{}).sizeR?"":"Tap a range, or Not sure.",skippable:true}])},
    ok:()=>{const m=dated().filter(p=>{const d=S.sys[p.n]||{};return !d.since||!d.access});return m.length?"Add details for "+m[0].n+".":""}},
  {id:"howDay",render:()=>howStep("howDay","How does a typical job go?","e.g. A customer calls, we quote by email, schedule the crew, finish the work and send the invoice."),ok:()=>"",skippable:true},
  {id:"howRecords",render:()=>howStep("howRecords","What records does your team create along the way?","e.g. Quotes, emails with customers, project photos, invoices, support tickets, call recordings."),ok:()=>"",skippable:true},
  {id:"howFiles",render:()=>howStep("howFiles","What helpful files has your team built over the years?","e.g. How we price jobs, how we fix common problems, checklists we've built over the years."),ok:()=>"",skippable:true},
+ {id:"whoMade",render:()=>`<div class="eyebrow">Your records</div><h2>Who created most of these records?</h2><div class="opts stack">${MO.who.map(o=>`<button type="button" class="opt" data-pick="whoMade" data-v="${esc(o)}" aria-pressed="${S.whoMade===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.whoMade?"":"Choose one.",auto:true},
+ {id:"owns",render:()=>`<div class="eyebrow">Your records</div><h2>Does ${esc(S.company||"the company")} own its records and have the right to license them?</h2><p class="lede">"I'm not sure" is a normal answer. We'll help you check.</p><div class="opts stack">${MO.yns.map(o=>`<button type="button" class="opt" data-pick="ownsRights" data-v="${esc(o)}" aria-pressed="${S.ownsRights===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.ownsRights?"":"Choose one.",auto:true},
+ {id:"types",render:()=>`<div class="eyebrow">Your records</div><h2>Could your records include any of these?</h2><p class="lede">Tap any that might apply. Sensitive details are removed before anything is shared.</p>${multiTap("infoTypes",MTYPES,"None of these")}`,ok:()=>(S.infoTypes||[]).length?"":"Tap any that apply, or \"None of these\"."},
+ {id:"rightsQ",render:()=>`<div class="eyebrow">Your records</div><h2>Do any of these apply?</h2>${multiTap("rightsFlags",[["shared","Records were shared or licensed before"],["exclusivity","There's an exclusive deal or license on them"],["limits","There are known limits on how they can be used"]],"None of these")}`,ok:()=>(S.rightsFlags||[]).length?"":"Tap any that apply, or \"None of these\"."},
+ {id:"consent",skip:()=>!hasCalls(),render:()=>`<div class="eyebrow">Your records</div><h2>Do callers know their calls may be recorded?</h2><div class="opts stack">${MO.consent.map(o=>`<button type="button" class="opt" data-pick="callConsent" data-v="${esc(o)}" aria-pressed="${S.callConsent===o}"><b>${esc(o==="Consent obtained"?"Yes, we tell them or get consent":o==="No consent"?"No":o)}</b></button>`).join("")}</div>`,ok:()=>S.callConsent?"":"Choose one.",auto:true},
+ {id:"ready",render:()=>`<div class="eyebrow">Almost done</div><h2>How ready are you to talk about licensing?</h2><div class="opts stack">${MO.ready.map(o=>`<button type="button" class="opt" data-pick="readiness" data-v="${esc(o)}" aria-pressed="${S.readiness===o}"><b>${esc(o)}</b></button>`).join("")}</div>`,ok:()=>S.readiness?"":"Choose one.",auto:true},
  {id:"heard",render:()=>`<div class="eyebrow">Almost done</div><h2>How did you hear about us?</h2><div class="opts stack">${HEARD.map(h=>`<button type="button" class="opt" data-pick="heard" data-v="${esc(h)}" aria-pressed="${S.heard===h}"><b>${esc(h)}</b></button>`).join("")}</div>`,
    ok:()=>"",auto:true,skippable:true},
  {id:"confirm",render:()=>`<div class="eyebrow">Last step</div><h2>Two quick confirmations.</h2><div class="opts stack">
    <button type="button" class="opt tick" data-tog="authorized" aria-pressed="${!!S.authorized}"><b>I own this business or I'm authorized to represent it.</b></button>
    <button type="button" class="opt tick" data-tog="contactOk" aria-pressed="${!!S.contactOk}"><b>It's OK to email me about my offer.</b></button></div>`,
    ok:()=>!S.authorized?"Please confirm you can represent the business.":!S.contactOk?"Please allow us to email you about your offer.":"",next:"Review my answers"},
- {id:"review",render:()=>{const rows=[["You",[[S.firstName,S.lastName].filter(Boolean).join(" "),S.title].filter(Boolean).join(", ")+(S.phone?" · "+S.phone:""),"name"],["Business",[S.company,S.website].filter(Boolean).join(" · ")+"\n"+[S.city,[S.state,S.zip].filter(Boolean).join(" ")].filter(Boolean).join(", "),"location"],["Industry",S.industry,"industry"],
+ {id:"review",render:()=>{const rows=[["You",[[S.firstName,S.lastName].filter(Boolean).join(" "),S.title].filter(Boolean).join(", ")+(S.phone?" · "+S.phone:""),"name"],["Business",[S.company,S.website].filter(Boolean).join(" · ")+"\n"+[S.city,[S.state,S.zip].filter(Boolean).join(" ")].filter(Boolean).join(", "),"location"],["Industry",S.industry,"industry"],["What you do",[(S.services||[]).join(", "),S.servicesNote,(S.customers||[]).length?"Customers: "+S.customers.join(", "):""].filter(Boolean).join("\n"),"services"],
+     ["Company size",[closed()?(S.peakEmpR?S.peakEmpR+" employees at peak":""):[S.ftEmpR?S.ftEmpR+" full-time":"",S.ptEmpR?S.ptEmpR+" part-time":""].filter(Boolean).join(", "),S.contractorsR?S.contractorsR+" contractors":"",S.empLoc,S.revenue?"Revenue: "+S.revenue:""].filter(Boolean).join("\n"),"ftEmp"],
      ["History",histLine(S),"startYear"],...(closed()?[["Access to old records",{Yes:"Yes, most of them",Some:"Some of them",No:"Not right now"}[S.recordsAccess]||"","recordsAccess"]]:[]),
      ["Desk team",teamLine(S),closed()?"deskPeak":"deskNow"],["Desk roles",S.jobTitles.join(", "),"titles"],
      ["Tools",picked().map(p=>{const d=S.sys[p.n]||{};return p.n+(d.since?" · since "+d.since:"")+(d.access==="No"?" · no access":"")+(d.use?" · "+d.use:"")}).join("\n")||"None","tools"],
+     ["Your records",[S.whoMade?"Created by: "+S.whoMade:"",S.ownsRights?"Owns the rights: "+S.ownsRights:"",(S.infoTypes||[]).length?"May include: "+((S.infoTypes||[]).includes("__none")?"none of the sensitive types":(S.infoTypes||[]).map(k=>(MTYPES.find(x=>x[0]===k)||[k,k])[1]).join(", ")):"",S.readiness?"Readiness: "+S.readiness:""].filter(Boolean).join("\n"),"whoMade"],
      ["How your business works",[S.howDay,S.howRecords,S.howFiles].filter(Boolean).join("\n\n")||"Skipped (you can add this later)","howDay"]];
    return `<div class="eyebrow">Review</div><h2>Does this look right?</h2><p class="lede">Next, you'll sign your client agreement (about 5 minutes). Then we prepare your offer, usually within ${esc(CTX.offerDays)}.</p><dl class="rv">`+rows.map(([k,v,go])=>`<div class="rvrow"><dt>${esc(k)}</dt><dd>${esc(v)}</dd><button type="button" class="link" data-edit="${go}">Edit</button></div>`).join("")+`</dl>`},ok:()=>"",next:"Submit and continue"}
 ];
@@ -1399,6 +1452,12 @@ $("qBody").addEventListener("input",e=>{const t=e.target;if(!t.matches("[data-zi
   if(v.length===5){zipLookup(v);t.blur()}else{const o=$("zipOut");if(o&&!zipManual)o.innerHTML=zipOut()}});
 $("qBody").addEventListener("click",e=>{const zm=e.target.closest("[data-zmanual]");if(zm){e.stopPropagation();zipManual=true;const o=$("zipOut");if(o)o.innerHTML=zipOut();return}
   const zc=e.target.closest("[data-zcity]");if(zc){e.stopPropagation();S.city=zc.dataset.zcity;changed();const o=$("zipOut");if(o)o.innerHTML=zipOut()}},true);
+
+$("qBody").addEventListener("click",e=>{const T=e.target,stop=()=>{e.stopPropagation();e.preventDefault()},keep=()=>{const y=window.scrollY;renderQ();window.scrollTo(0,y)},adv=()=>{err("qErr");setTimeout(()=>nextQ(),260)};
+  const hd=T.closest("[data-head]");if(hd){stop();const k=hd.dataset.head;S[k]=hd.dataset.n;S[k+"R"]=hd.dataset.l;changed();hd.parentElement.querySelectorAll("[data-head]").forEach(x=>x.setAttribute("aria-pressed",x===hd));adv();return}
+  const sz=T.closest("[data-size]");if(sz){stop();const n=sz.dataset.size,d=S.sys[n]=S.sys[n]||{};d.sizeR=sz.dataset.l;d.sizeV=sz.dataset.v;changed();sz.parentElement.querySelectorAll("[data-size]").forEach(x=>x.setAttribute("aria-pressed",x===sz));adv();return}
+  const mt=T.closest("[data-mt]");if(mt){stop();const k=mt.dataset.mt,v=mt.dataset.v;let a=(S[k]||[]).slice();if(v==="__none")a=a.includes("__none")?[]:["__none"];else{a=a.filter(x=>x!=="__none");const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}S[k]=a;changed();keep();if(v==="__none"&&a.length)adv();return}
+},true);
 $("qBody").addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.classList.contains("lg")){const b=t.closest("[data-tile]");t.outerHTML=mono(b?b.dataset.tile:"?")}},true);
 $("qBody").addEventListener("input",e=>{const t=e.target;
   if(t.matches("[data-sys-since]")){const n=t.dataset.sysSince;t.value=t.value.replace(/\D/g,"").slice(0,4);S.sys[n]=S.sys[n]||{};S.sys[n].since=t.value;const ns=$("qBody").querySelector("[data-sys-ns]");if(ns){ns.setAttribute("aria-pressed","false");ns.classList.remove("on")}changed();return}
@@ -1448,14 +1507,21 @@ const MSTEPS=[["company","Company"],["team","Team & Operations"],["sources","Dat
 let M=null,mi=0,mSaveT=null;
 function mPrefill(){const st=C.state||{},full=[st.firstName,st.lastName].filter(Boolean).join(" ")||C.name||"",sys=[];
   Object.keys(st.where||{}).forEach(k=>(st.where[k]||[]).forEach(n=>{if(n===NONE||sys.some(x=>x.name===n))return;const d=(st.sys||{})[n]||{};
-    sys.push({name:n,category:SEC2CAT[k]||"Other",useFor:d.use||"",earliest:d.since&&d.since!=="Not sure"?d.since:"",latest:d.access==="Yes"&&st.operating!=="No"?"Current":"",sizeNotes:d.access==="No"?"No current access":""})}));
-  return {legalName:C.company||st.company||"",operatingName:"",website:st.website||"",industry:st.industry||"",niche:"",description:"",hqCity:st.city||"",country:"United States",region:st.state||"",regions:"",
-    yearFounded:st.startYear||"",operatingStatus:st.operating==="No"?"Closed or closing":"Operating",revenue:"",otherCompanies:"",ftEmployees:"",ptEmployees:"",peakEmployees:"",
-    deskToday:st.operating==="No"?"":(st.deskNowR||st.deskNow||""),deskPeak:st.deskPeakR||st.deskPeak||"",contractorsToday:"",contractorsPeak:"",peakWhen:st.peakYear||"",employeeLocations:"",approverName:full,approverTitle:st.title||"",
+    const cfg=SIZE_R[k]||SIZE_R._;sys.push({name:n,category:SEC2CAT[k]||"Other",size:d.sizeV||"",unit:d.sizeV?cfg.unit:"",certainty:d.sizeV?"Rough guess":"",growing:d.access==="Yes"&&st.operating!=="No"?"Yes":(st.operating==="No"?"No":""),useFor:d.use||"",earliest:d.since&&d.since!=="Not sure"?d.since:"",latest:d.access==="Yes"&&st.operating!=="No"?"Current":"",sizeNotes:[d.sizeR&&d.sizeR!=="Not sure"?"About "+d.sizeR.toLowerCase()+" "+cfg.what:"",d.access==="No"?"No current access":""].filter(Boolean).join(". ")})}));
+  const sv=(st.services||[]).filter(x=>x!=="__none"),cu=st.customers||[],has=k=>(st.infoTypes||[]).includes(k),noneT=(st.infoTypes||[]).includes("__none"),rf=st.rightsFlags||[],noneR=rf.includes("__none");
+  const types={};MTYPES.forEach(([k])=>{if(has(k))types[k]="Yes";else if(noneT)types[k]="No"});
+  const rights={};["shared","exclusivity","limits"].forEach(k=>{if(rf.includes(k))rights[k]="Yes";else if(noneR)rights[k]="No"});
+  if(PERSONAL_TYPES.some(has))rights.personal="Yes";if(st.callConsent)rights.consent=st.callConsent;else if(!hasCallsSt(st))rights.consent="No call recordings";
+  const where=[st.city,st.state].filter(Boolean).join(", "),desc=sv.length||st.servicesNote?(st.company||C.company||"We")+" is "+(st.industry&&st.industry!=="Other"?(/^[aeiou]/i.test(st.industry)?"an ":"a ")+st.industry.toLowerCase()+" business":"a business")+(where?" based in "+where:"")+(sv.length?" that provides "+andList(sv).toLowerCase():"")+(cu.length?", serving "+andList(cu).toLowerCase():"")+"."+(st.servicesNote?" "+st.servicesNote.trim():""):"";
+  return {legalName:C.company||st.company||"",operatingName:"",website:st.website||"",industry:st.industry||"",niche:sv.length?sv.slice(0,3).join(", "):"",description:desc,hqCity:st.city||"",country:"United States",region:st.state||"",regions:"",
+    yearFounded:st.startYear||"",operatingStatus:st.operating==="No"?"Closed or closing":"Operating",revenue:st.revenue||"",otherCompanies:"",ftEmployees:st.operating==="No"?"":(st.ftEmp||""),ptEmployees:st.operating==="No"?"":(st.ptEmp||""),peakEmployees:st.peakEmp||"",
+    deskToday:st.operating==="No"?"":(st.deskNowR||st.deskNow||""),deskPeak:st.deskPeakR||st.deskPeak||"",contractorsToday:st.operating==="No"?"":(st.contractors||""),contractorsPeak:st.operating==="No"?(st.contractors||""):"",peakWhen:st.peakYear||"",employeeLocations:st.empLoc==="All in one location"?[st.city,st.state].filter(Boolean).join(", "):(st.empLoc==="A few locations in one state"?"Several locations in "+(st.state||"one state"):(st.empLoc||"")),approverName:full,approverTitle:st.title||"",
     yourName:full,yourEmail:C.email||"",yourRole:st.title||"",proofHeadcount:null,howLong:st.startYear?st.startYear+"–"+(st.operating==="No"?(st.closedYear||""):"present"):"",teamSize:st.operating==="No"?(st.deskPeakR||st.deskPeak||""):(st.deskNowR||st.deskNow||""),languages:["English"],
     typicalDay:st.howDay||"",activities:st.howRecords||"",files:st.howFiles||"",systems:sys,yearsOfData:st.startYear?String(Math.max(0,(st.operating==="No"&&st.closedYear?+st.closedYear:THIS_YEAR)-(+st.startYear))):"",totalVolume:"",totalUnit:"",
-    recordsStart:st.startYear||"",recordsEnd:st.operating==="No"?(st.closedYear||""):"Current",proofLife:null,readiness:"",ownsRights:"",types:{},rights:{},restrictions:"",priorLicenses:"",whoCreated:(st.jobTitles||[]).length?"Our team: "+st.jobTitles.join(", "):"",anythingElse:""}}
-function openManifest(){const pre=mPrefill(),saved=C.manifest||{};M=Object.assign(pre,saved);M.types=Object.assign({},saved.types||{});M.rights=Object.assign({},saved.rights||{});M.systems=saved.systems&&saved.systems.length?saved.systems:pre.systems;
+    recordsStart:st.startYear||"",recordsEnd:st.operating==="No"?(st.closedYear||""):"Current",proofLife:null,readiness:st.readiness||"",ownsRights:st.ownsRights||"",types,rights,restrictions:rf.includes("limits")?"Yes, details to follow":"",priorLicenses:rf.includes("shared")||rf.includes("exclusivity")?"Yes, details to follow":(noneR?"None":""),whoCreated:st.whoMade||"",anythingElse:""}}
+const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const hasCallsSt=st=>["Phones","Video meetings"].some(k=>((st.where||{})[k]||[]).some(n=>n!==NONE));
+function openManifest(){const pre=mPrefill(),saved=C.manifest||{};M=Object.assign(pre,saved);M.types=Object.assign({},pre.types||{},saved.types||{});M.rights=Object.assign({},pre.rights||{},saved.rights||{});M.systems=saved.systems&&saved.systems.length?saved.systems:pre.systems;
   try{const d=JSON.parse(localStorage.getItem("p1-man-"+C.id)||"null");if(d&&d.at>(C.lastActiveMs||0))Object.assign(M,d.m)}catch(e){}
   mi=0;show("vMan");renderM()}
 const mget=path=>path.split(".").reduce((o,k)=>o==null?undefined:o[k],M);
